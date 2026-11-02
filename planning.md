@@ -53,3 +53,26 @@
 - [ ] Improve visual clarity and confidence in badge behavior
 - [ ] Add automated tests for the scoring engine and extract logic
 - [ ] Prepare a beta release candidate with documented limitations
+
+## Prioritized sprint plan
+
+### Now (next 1–2 weeks)
+- [ ] Test on 10–20 representative news articles and record failures in extraction, scoring, and badge display
+- [ ] Fix broken extraction logic for pages without standard metadata or article schema
+- [ ] Improve badge behavior so it only appears on likely article pages and does not appear on search, social, or homepage traffic
+- [ ] Tune thresholds for misclassification in high-risk and trusted sources
+- [ ] Add a small test suite for domain classification and headline scoring rules
+
+### Next (2–4 weeks)
+- [ ] Expand domain trust lists and add better source categories
+- [ ] Improve the popup and badge UX with clearer labels, fewer distracting elements, and better readability
+- [ ] Add stronger explanations for score factors and risk flags
+- [ ] Harden cache logic and ensure stale results do not persist across navigation changes
+- [ ] Review permissions and privacy assumptions to confirm the extension remains minimal and respectful of user data
+
+### Later (future roadmap)
+- [ ] Add real-source verification or trusted fact-check source integration
+- [ ] Support more advanced article analysis with author and publication context
+- [ ] Explore optional side-panel or richer details experience beyond the floating badge
+- [ ] Add user-configurable trust settings per site or source category
+- [ ] Consider broader browser support or a beta release candidate for wider testing
