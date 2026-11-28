@@ -38,6 +38,15 @@ body {
   font: 15px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
+.content-frame {
+  height: 520px;
+  min-height: 220px;
+  max-height: 580px;
+  overflow: auto;
+  resize: vertical;
+  padding-right: 4px;
+}
+
 section,
 header {
   display: block;
