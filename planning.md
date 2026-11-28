@@ -7,8 +7,10 @@
 - [ ] Add fallback headline/summary extraction for sites with unusual DOM structures
 
 ## 2. Scoring and credibility logic
-- [ ] Expand the domain trust list beyond the current starter set
+- [x] Expand the domain trust list beyond the current starter set
 - [ ] Add more signal types such as author reputation, publication history, and content style analysis
+  - [x] Implement author registry lookup and reviewed-record scoring
+  - [ ] Add publication history and broader content style signals
 - [ ] Tune scoring thresholds to reduce false positives and false negatives
 - [x] Add a clearer explanation for why a score was assigned
 - [ ] Separate article-level risk signals from domain-level trust signals more explicitly

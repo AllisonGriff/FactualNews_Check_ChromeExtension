@@ -16,15 +16,19 @@ The analyzer starts each page at **50 points**, then adds or subtracts points fo
 - **Headline wording:** Phrases commonly used in sensational headlines, all-capital headlines, and headlines with multiple exclamation marks can lower the score. The analyzer checks for specific patterns; it does not understand the story's meaning or detect every misleading writing style.
 - **Page details:** A publication date adds a small amount. A missing headline or an unencrypted HTTP connection can lower the score. A byline does not improve the score by itself: the extension checks it against the author registry described below. These details are clues only; having them does not prove the reporting is accurate.
 
-### Author registry
-
-NewsFacts downloads `author-registry.json` from this project's public GitHub `master` branch and checks the byline in the browser. The file must be published there for the online lookup to work. Registry records are matched by an exact author profile URL when the article provides one, or by the exact author name together with a listed publisher domain. If the author is not listed or the identity is ambiguous, the extension says there is not enough information to provide a fair evaluation and makes no author-based score adjustment. If the registry cannot be reached, it says the lookup is unavailable and also makes no author-based adjustment.
-
-The registry is a separately maintained `author-registry.json` data file, so adding or correcting an entry does not require changing the extension code. Each entry uses `name`, optional `aliases`, `profileUrls`, `publisherDomains`, `scoreAdjustment` (from -10 to +10), `summary`, `evidence`, and `reviewedAt` fields. Match by profile URL when possible; name matches need at least one publisher domain to avoid confusing people with the same name. Keep evidence specific and review records before adding them. The extension downloads and caches the registry, then compares the author locally. It does not send the page URL, headline, or byline to the registry host.
-
 The result is rounded and kept between **0 and 100**. Scores of **76 or higher** are labeled “High confidence,” scores from **48 to 75** show “Caution,” and scores below **48** show “High misinformation risk.” These are labels for the extension's estimate, not probabilities that a story is true or false.
 
 Some pages get a special result instead of an ordinary article score. Search and social platforms are marked as not being a news article; known satire sites are labeled satire; and pages that do not appear to be articles may show “No news article detected.” The analyzer may still provide a score for a listed domain even when an article is not detected.
+
+### Author registry
+
+NewsFacts reads an article's byline and, when available, the author's profile URL. Its background service worker downloads the [author registry](author-registry.json) from this project's public GitHub `master` branch. The file must be published there for online lookups to work. The extension downloads the whole file and compares authors locally; it does not send the page URL, headline, or byline to GitHub.
+
+The lookup first tries an exact profile URL. If that does not match, it tries an exact author name or alias **together with** a listed publisher domain. It accepts a record only when exactly one author matches. A listed author's reviewed `scoreAdjustment` adds or subtracts up to 10 points, and the popup and expanded badge show the record's summary, evidence, and review date. A byline alone adds no points. If the author is missing from the registry or the match is ambiguous, the extension says there is not enough data to provide a fair evaluation and makes no author-based adjustment. If the registry cannot be reached and no cached copy exists, it shows an unavailable message instead.
+
+The registry is cached for up to six hours, and article scores for up to 30 minutes. **Check again** in the popup requests a fresh copy. If a fresh download fails, the extension can use a previously cached registry from the same browser session.
+
+To add an author, edit `author-registry.json` and publish the updated file to the public `master` branch. Each record needs `name`, `profileUrls`, `publisherDomains`, an integer `scoreAdjustment` from -10 to +10, a plain-language `summary`, supporting `evidence`, and a `reviewedAt` date. `aliases` is optional. The `_comments` and `_fieldGuide` entries in the file explain each field; they are ignored by the extension. The two records currently in the file are **fictional test examples** on reserved example domains, not assessments of real people. New authors can be added to the data file without changing extension code.
 
 ### How to use the result
 

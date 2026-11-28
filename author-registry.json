@@ -1,5 +1,21 @@
 {
   "version": 1,
+  "_comments": [
+    "JSON does not support // comments. These _comments are documentation fields ignored by the extension.",
+    "Add one object to authors for each reviewed author. Use a real assessment and supporting evidence for real people; the two entries below are fictional examples.",
+    "profileUrls should contain full HTTPS author-page URLs. If no URL matches, an exact name or alias can match only on a listed publisher domain.",
+    "scoreAdjustment must be an integer from -10 to 10. Use reviewedAt in YYYY-MM-DD format. An unlisted or ambiguous author receives no adjustment."
+  ],
+  "_fieldGuide": {
+    "name": "Author's displayed name (required).",
+    "aliases": "Other exact bylines for the same author; use [] if none.",
+    "profileUrls": "Full HTTPS URLs for the author's profile pages; use [] if none.",
+    "publisherDomains": "Domains where this author's name may be matched; use [] only when matching by profile URL.",
+    "scoreAdjustment": "Reviewed author adjustment, an integer from -10 to 10.",
+    "summary": "Short, plain-language explanation shown to the user.",
+    "evidence": "Specific support for the assessment, shown to the user.",
+    "reviewedAt": "Date the assessment was last reviewed, in YYYY-MM-DD format."
+  },
   "authors": [
     {
       "name": "Avery Example",
