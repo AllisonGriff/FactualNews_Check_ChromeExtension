@@ -10,15 +10,15 @@
 - [ ] Expand the domain trust list beyond the current starter set
 - [ ] Add more signal types such as author reputation, publication history, and content style analysis
 - [ ] Tune scoring thresholds to reduce false positives and false negatives
-- [ ] Add a clearer explanation for why a score was assigned
+- [x] Add a clearer explanation for why a score was assigned
 - [ ] Separate article-level risk signals from domain-level trust signals more explicitly
 
 ## 3. UX and interface improvements
 - [ ] Refine the popup layout so it is clearer and more readable on smaller screens
 - [ ] Improve the inline credibility badge design for visibility without being intrusive
 - [ ] Add support for collapsed/expanded details with better visual hierarchy
-- [ ] Add a lightweight “learn more” or “why this result?” explanation flow
-- [ ] Ensure the Hide on this site feature is easy to understand and discover
+- [x] Add a lightweight “learn more” or “why this result?” explanation flow
+- [x] Ensure the Hide on this site feature is easy to understand and discover
 
 ## 4. Data quality and reliability
 - [ ] Add test cases for core article extraction scenarios
@@ -34,8 +34,8 @@
 - [ ] Check for potential issues around URL stripping, storage, and message handling
 
 ## 6. Launch readiness
-- [ ] Add clear extension descriptions and user-facing copy that explain the tool is heuristic and educational
-- [ ] Review legal/ethical wording so the tool is not presented as definitive fact-checking
+- [x] Add clear extension descriptions and user-facing copy that explain the tool is heuristic and educational
+- [x] Review legal/ethical wording so the tool is not presented as definitive fact-checking
 - [ ] Prepare a simple setup guide for local testing and debugging
 - [ ] Gather sample screenshots and examples for documentation and demos
 - [ ] Decide whether to support additional browser targets beyond Chrome
@@ -66,7 +66,7 @@
 ### Next (2–4 weeks)
 - [ ] Expand domain trust lists and add better source categories
 - [ ] Improve the popup and badge UX with clearer labels, fewer distracting elements, and better readability
-- [ ] Add stronger explanations for score factors and risk flags
+- [x] Add stronger explanations for score factors and risk flags
 - [ ] Harden cache logic and ensure stale results do not persist across navigation changes
 - [ ] Review permissions and privacy assumptions to confirm the extension remains minimal and respectful of user data
 

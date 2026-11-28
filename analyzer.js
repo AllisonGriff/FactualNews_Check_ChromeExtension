@@ -76,6 +76,29 @@
     "cbc.ca",
     "abc.net.au",
     "nhk.or.jp",
+    "theconversation.com",
+    "scmp.com",
+    "japantimes.co.jp",
+    "koreaherald.com",
+    "thehindu.com",
+    "indianexpress.com",
+    "dawn.com",
+    "straitstimes.com",
+    "smh.com.au",
+    "theage.com.au",
+    "stuff.co.nz",
+    "rnz.co.nz",
+    "rte.ie",
+    "irishtimes.com",
+    "euronews.com",
+    "elpais.com",
+    "spiegel.de",
+    "lemonde.fr",
+    "ansa.it",
+    "svt.se",
+    "yle.fi",
+    "nos.nl",
+    "dr.dk",
   ];
 
   const TIER3 = [
@@ -388,8 +411,11 @@
       }
       if (!headline) add("No headline found", -5);
       if (kind !== "low") {
-        if (author.length >= 2) add("Author name found", 4);
         if (published.length >= 4) add("Publication date found", 3);
+      }
+      if (!skipWritingSignals && input.authorLookup?.status === "found") {
+        const impact = Math.max(-10, Math.min(10, Number(input.authorLookup.scoreAdjustment) || 0));
+        add("Reviewed author track record", impact);
       }
       if (input.isHttps === false) {
         add("Page is not encrypted", -10);
@@ -411,9 +437,33 @@
       flags,
       factors,
       sources: sourceLinks(headline, domain),
+      authorEvaluation: buildAuthorEvaluation(author, input.authorLookup),
       domain,
       headline,
       analyzedAt: new Date().toISOString(),
+    };
+  }
+
+  function buildAuthorEvaluation(author, lookup) {
+    if (lookup?.status === "found") {
+      return {
+        status: "found",
+        message: `${lookup.name}: ${lookup.summary}`,
+        evidence: lookup.evidence,
+        reviewedAt: lookup.reviewedAt,
+      };
+    }
+    if (lookup?.status === "unavailable") {
+      return {
+        status: "unavailable",
+        message: "The author registry could not be reached. There is not enough data on this author to provide a fair evaluation right now.",
+      };
+    }
+    return {
+      status: "not-found",
+      message: author
+        ? "There is not enough data on this author to provide a fair evaluation."
+        : "No author was identified, so there is not enough data to provide a fair evaluation.",
     };
   }
 

@@ -9,6 +9,10 @@ importScripts("analyzer.js");
 
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const CACHE_LIMIT = 80;
+const AUTHOR_REGISTRY_URL =
+  "https://raw.githubusercontent.com/AllisonGriff/FactualNews_Check_ChromeExtension/master/author-registry.json";
+const AUTHOR_REGISTRY_TTL_MS = 6 * 60 * 60 * 1000;
+const AUTHOR_REGISTRY_MAX_BYTES = 2 * 1024 * 1024;
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || typeof message.type !== "string") return;
@@ -35,16 +39,136 @@ async function analyzeCached(page, bypassCache) {
   }
 
   const domain = FNDAnalyzer.normalizeDomain(page.domain || page.url);
-  const cacheKey = `${stripTracking(page.url)}|${String(page.headline || "").slice(0, 160)}`;
+  const cacheKey = `${stripTracking(page.url)}|${String(page.headline || "").slice(0, 160)}|${String(page.author || "").slice(0, 120)}|${String(page.authorUrl || "").slice(0, 500)}`;
 
   if (!bypassCache) {
     const cached = await readCache(cacheKey);
     if (cached) return { result: cached };
   }
 
-  const result = FNDAnalyzer.analyze({ ...page, domain });
+  const authorLookup = await lookupAuthor(page, bypassCache);
+  const result = FNDAnalyzer.analyze({ ...page, domain, authorLookup });
   await writeCache(cacheKey, result);
   return { result };
+}
+
+async function lookupAuthor(page, bypassCache) {
+  const name = String(page.author || "").replace(/\s+/g, " ").trim();
+  if (!name) return { status: "not-found" };
+
+  const registry = await readAuthorRegistry(bypassCache);
+  if (!registry) return { status: "unavailable" };
+
+  const authorUrl = normalizeAuthorUrl(page.authorUrl);
+  const domain = FNDAnalyzer.normalizeDomain(page.domain || page.url);
+  const records = registry.authors.filter(isValidAuthorRecord);
+
+  let matches = [];
+  if (authorUrl) {
+    matches = records.filter((record) => record.profileUrls.some((url) => normalizeAuthorUrl(url) === authorUrl));
+  }
+  if (!matches.length) {
+    const normalizedName = normalizeAuthorName(name);
+    matches = records.filter((record) => {
+      const nameMatches = [record.name, ...record.aliases].some((value) => normalizeAuthorName(value) === normalizedName);
+      const publisherMatches = record.publisherDomains.some((value) => domainMatches(domain, value));
+      return nameMatches && publisherMatches;
+    });
+  }
+
+  // Ambiguous identities are treated as unlisted rather than guessed.
+  if (matches.length !== 1) return { status: "not-found" };
+  const record = matches[0];
+  return {
+    status: "found",
+    name: record.name,
+    scoreAdjustment: record.scoreAdjustment,
+    summary: record.summary,
+    evidence: record.evidence,
+    reviewedAt: record.reviewedAt,
+  };
+}
+
+async function readAuthorRegistry(bypassCache) {
+  const stored = await chrome.storage.session.get({ authorRegistry: null });
+  const cached = stored.authorRegistry;
+  const fresh = cached?.data && Date.now() - cached.savedAt <= AUTHOR_REGISTRY_TTL_MS;
+  if (!bypassCache && fresh && isValidRegistry(cached.data)) return cached.data;
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    let response;
+    try {
+      response = await fetch(AUTHOR_REGISTRY_URL, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (!response.ok) throw new Error("Author registry request failed");
+    const contentLength = Number(response.headers.get("content-length") || 0);
+    if (contentLength > AUTHOR_REGISTRY_MAX_BYTES) throw new Error("Author registry is too large");
+    const text = await response.text();
+    if (text.length > AUTHOR_REGISTRY_MAX_BYTES) throw new Error("Author registry is too large");
+    const data = JSON.parse(text);
+    if (!isValidRegistry(data)) throw new Error("Author registry has an invalid format");
+    await chrome.storage.session.set({ authorRegistry: { data, savedAt: Date.now() } });
+    return data;
+  } catch (_error) {
+    return cached?.data && isValidRegistry(cached.data) ? cached.data : null;
+  }
+}
+
+function isValidRegistry(registry) {
+  return Boolean(registry && registry.version === 1 && Array.isArray(registry.authors));
+}
+
+function isValidAuthorRecord(record) {
+  return Boolean(
+    record &&
+      typeof record.name === "string" &&
+      record.name.trim() &&
+      Array.isArray(record.aliases || []) &&
+      Array.isArray(record.profileUrls || []) &&
+      Array.isArray(record.publisherDomains || []) &&
+      Number.isInteger(record.scoreAdjustment) &&
+      record.scoreAdjustment >= -10 &&
+      record.scoreAdjustment <= 10 &&
+      typeof record.summary === "string" &&
+      record.summary.trim() &&
+      typeof record.evidence === "string" &&
+      record.evidence.trim() &&
+      typeof record.reviewedAt === "string" &&
+      !Number.isNaN(Date.parse(record.reviewedAt))
+  );
+}
+
+function normalizeAuthorName(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function normalizeAuthorUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    if (url.protocol !== "https:") return "";
+    url.hash = "";
+    url.search = "";
+    url.pathname = url.pathname.replace(/\/+$/, "");
+    return url.toString().replace(/\/$/, "");
+  } catch (_error) {
+    return "";
+  }
+}
+
+function domainMatches(domain, expected) {
+  const normalized = FNDAnalyzer.normalizeDomain(expected);
+  return Boolean(normalized && (domain === normalized || domain.endsWith(`.${normalized}`)));
 }
 
 async function getEnabled(domain) {

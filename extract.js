@@ -32,7 +32,55 @@
     return false;
   }
 
+  function structuredAuthor() {
+    const blocks = document.querySelectorAll('script[type="application/ld+json"]');
+    for (const block of blocks) {
+      try {
+        const root = JSON.parse(block.textContent || "null");
+        const found = findAuthor(root);
+        if (found?.name || found?.url) return found;
+      } catch (_error) {
+        // Ignore invalid structured metadata and keep checking the page.
+      }
+    }
+    return { name: "", url: "" };
+  }
+
+  function findAuthor(value) {
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        const found = findAuthor(item);
+        if (found?.name || found?.url) return found;
+      }
+      return null;
+    }
+    if (!value || typeof value !== "object") return null;
+
+    const author = value.author;
+    const candidate = Array.isArray(author) ? author[0] : author;
+    if (candidate && typeof candidate === "object") {
+      const name = typeof candidate.name === "string" ? candidate.name : "";
+      const rawUrl = candidate.url || candidate["@id"] || "";
+      const url = typeof rawUrl === "string" ? rawUrl : "";
+      if (name || url) return { name, url };
+    } else if (typeof candidate === "string") {
+      return { name: candidate, url: "" };
+    }
+
+    for (const child of Object.values(value)) {
+      const found = findAuthor(child);
+      if (found?.name || found?.url) return found;
+    }
+    return null;
+  }
+
   function fndExtractPage() {
+    const jsonAuthor = structuredAuthor();
+    const authorLink =
+      document.querySelector('link[rel~="author"][href], a[rel~="author"][href]')?.href ||
+      document.querySelector('[itemprop="author"] [itemprop="url"]')?.href ||
+      document.querySelector('[itemprop="author"] [itemprop="url"]')?.getAttribute("content") ||
+      "";
     const headline =
       meta('meta[property="og:title"]') ||
       meta('meta[name="twitter:title"]') ||
@@ -43,6 +91,7 @@
     const author =
       meta('meta[name="author"]') ||
       meta('meta[property="article:author"]') ||
+      jsonAuthor.name ||
       document.querySelector('[rel="author"], [itemprop="author"]')?.innerText ||
       "";
 
@@ -55,6 +104,10 @@
         500
       ),
       author: clean(author, 120),
+      authorUrl: clean(
+        toAbsoluteUrl(meta('meta[property="article:author:url"]') || jsonAuthor.url || authorLink),
+        500
+      ),
       published: clean(
         meta('meta[property="article:published_time"]') ||
           document.querySelector("time[datetime]")?.getAttribute("datetime") ||
@@ -64,6 +117,14 @@
       isHttps: location.protocol === "https:",
       looksLikeArticle: looksLikeArticle(),
     };
+  }
+
+  function toAbsoluteUrl(value) {
+    try {
+      return value ? new URL(value, location.href).href : "";
+    } catch (_error) {
+      return "";
+    }
   }
 
   root.fndExtractPage = fndExtractPage;

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "authors": [
+    {
+      "name": "Avery Example",
+      "aliases": [],
+      "profileUrls": ["https://example.com/authors/avery-example"],
+      "publisherDomains": ["example.com"],
+      "scoreAdjustment": 6,
+      "summary": "Fictional test author with a positive score adjustment. This is not a real reputation assessment.",
+      "evidence": "Synthetic record for checking author matching and positive scoring; no real-world evidence.",
+      "reviewedAt": "2026-11-28"
+    },
+    {
+      "name": "Morgan Sample",
+      "aliases": [],
+      "profileUrls": ["https://example.org/authors/morgan-sample"],
+      "publisherDomains": ["example.org"],
+      "scoreAdjustment": -6,
+      "summary": "Fictional test author with a negative score adjustment. This is not a real reputation assessment.",
+      "evidence": "Synthetic record for checking author matching and negative scoring; no real-world evidence.",
+      "reviewedAt": "2026-11-28"
+    }
+  ]
+}

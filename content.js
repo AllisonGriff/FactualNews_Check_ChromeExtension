@@ -226,6 +226,18 @@ function buildExpanded(result, handlers) {
   summary.textContent = result.summary;
 
   card.append(header, scoreRow, domain, summary);
+  if (result.authorEvaluation?.message) {
+    const authorEvaluation = document.createElement("p");
+    authorEvaluation.className = "fnd-author-evaluation";
+    authorEvaluation.textContent = [
+      result.authorEvaluation.message,
+      result.authorEvaluation.evidence ? `Evidence: ${result.authorEvaluation.evidence}` : "",
+      result.authorEvaluation.reviewedAt ? `Reviewed: ${result.authorEvaluation.reviewedAt}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    card.appendChild(authorEvaluation);
+  }
   if (result.headline) card.appendChild(quoted("fnd-headline", result.headline));
   card.appendChild(flagBlock(result.flags));
   if (result.factors?.length) card.appendChild(factorBlock(result.factors));

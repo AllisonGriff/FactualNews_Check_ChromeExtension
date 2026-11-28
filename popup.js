@@ -18,6 +18,8 @@ const summaryNode = document.querySelector("#summary");
 const flagsNode = document.querySelector("#flags");
 const factorsNode = document.querySelector("#factors");
 const whyWrap = document.querySelector("#why-wrap");
+const authorWrap = document.querySelector("#author-wrap");
+const authorEvaluationNode = document.querySelector("#author-evaluation");
 const sourcesNode = document.querySelector("#sources");
 const sourcesWrap = document.querySelector("#sources-wrap");
 const enabledNode = document.querySelector("#enabled");
@@ -128,6 +130,14 @@ function render(result, enabled) {
   statusNode.textContent = result.label;
   statusNode.className = `status ${result.status}`;
   summaryNode.textContent = result.summary;
+
+  authorWrap.hidden = !result.authorEvaluation;
+  const authorDetails = [
+    result.authorEvaluation?.message,
+    result.authorEvaluation?.evidence ? `Evidence: ${result.authorEvaluation.evidence}` : "",
+    result.authorEvaluation?.reviewedAt ? `Reviewed: ${result.authorEvaluation.reviewedAt}` : "",
+  ].filter(Boolean);
+  authorEvaluationNode.textContent = authorDetails.join(" ");
 
   headlineNode.hidden = !result.headline;
   headlineNode.textContent = result.headline ? `“${result.headline}”` : "";

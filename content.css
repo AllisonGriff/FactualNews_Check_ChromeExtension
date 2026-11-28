@@ -177,9 +177,18 @@
 }
 
 .fnd-summary,
+.fnd-author-evaluation,
 .fnd-headline,
 .fnd-note {
   margin: 10px 0 0;
+}
+
+.fnd-author-evaluation {
+  padding: 9px 11px;
+  border-left: 3px solid rgba(15, 118, 110, 0.38);
+  border-radius: 9px;
+  background: rgba(15, 118, 110, 0.045);
+  font-size: 13px;
 }
 
 .fnd-headline {
