@@ -22,6 +22,35 @@
 - [x] Add a lightweight “learn more” or “why this result?” explanation flow
 - [x] Ensure the Hide on this site feature is easy to understand and discover
 
+### Accessibility and visual improvements
+
+Implement the priority 1 items in this order: button contrast, popup height and scrolling, then floating badge focus. Keep the toolbar popup; the user does not want a separate browser window. No scoring, author-registry, database, dependency, or new-permission changes are expected. The repository currently has no UI test suite, so validate the finished interactions in Chrome.
+
+#### Priority 1: Check again button contrast — overall implementation risk: Low
+- [ ] Change only the **Check again** button background in `popup.css`; keep white text at 4.5:1 contrast or better across the entire button, including hover and focus states. The current light gradient endpoint is about 3.04:1; the existing dark teal is about 5.47:1 against white.
+- [ ] Avoid changing the shared `--accent` color or globally styling every `button`: those changes could affect checkboxes, the header, and the new height controls. Regression risk: Low for shared colors; Medium for new controls inheriting global button styles.
+- [ ] Validate normal, hover, focus, and disabled states in Chrome and recalculate contrast after the final color is chosen.
+
+#### Priority 1: Popup height and scrolling — overall implementation risk: Medium
+- [ ] Keep the adjustable content height and add keyboard-operable **Shorter** and **Taller** controls in `popup.html`/`popup.js`. Put them outside panels hidden by `show()` so they remain available during loading, results, errors, and unsupported pages.
+- [ ] Use one scrollable content area in `popup.css`. Clamp the height to the available viewport and Chrome's 600px action-popup limit; the current 580px frame maximum plus 28px of body padding can exceed that limit. If height is saved with `chrome.storage.local`, clamp the saved value each time the popup opens.
+- [ ] Prevent clipping of the score, links, **Check again**, and site/overlay switches. Clipped or unreachable controls are a High-severity regression; scroll or focus jumps during shrinking are Medium; a poor saved height is Low.
+- [ ] Validate every popup state, short and long headlines and author evidence, all controls, keyboard-only use, reopening with a saved height, 200% zoom, and narrow widths. Confirm no horizontal scrolling or unreachable content.
+
+#### Priority 1: Floating badge focus — overall implementation risk: Medium
+- [ ] Update `paint()`, `buildPill()`, and `buildExpanded()` in `content.js` so opening, closing, or updating the badge does not discard the focused control. Keep a stable toggle with accurate `aria-expanded` state, or move focus deliberately to the expanded controls and back.
+- [ ] Preserve `runId`, `shouldShow()`, **Hide on this site**, overlay settings, and `SHOW_RESULT` updates. Restore focus to the page only when focus was inside the badge as it disappears. Avoid new polling and duplicate event listeners.
+- [ ] Guard against a High-severity regression where the badge no longer opens or hides; stale results and lost focus after navigation or settings changes are Medium risks.
+- [ ] Validate Tab, Enter, Space, Escape, Shrink, Hide, source links, popup-triggered result updates, site navigation, and disabling/re-enabling the overlay. Check that keyboard focus never becomes trapped or lost.
+
+#### Follow-up UI and UX improvements
+- [ ] Announce completed results and errors with a short persistent screen-reader status message; keep the entire result panel out of the live region.
+- [ ] Let users reveal a full headline instead of silently cutting it off after three lines. Display the score as an estimate out of 100 rather than a percentage that could imply a probability of truth.
+- [ ] Put the result label, score, and one-sentence explanation first. Group source, article, and author details under clear expandable headings; keep **Check the story** links prominent and move display preferences below the analysis.
+- [ ] Increase 12px supporting text to about 14px where space allows, strengthen keyboard focus indicators, and honor reduced-motion preferences in the popup as well as the badge.
+- [ ] Add **Try again** to the error state. Consider an easy way to move or dismiss the compact badge if it covers a site's controls.
+- [ ] After UI changes, review contrast, zoom and reflow, keyboard order, screen-reader announcements, and readability on real Chrome pages before treating accessibility work as complete.
+
 ## 4. Data quality and reliability
 - [ ] Add test cases for core article extraction scenarios
 - [ ] Add test cases for domain classification and risk scoring logic
