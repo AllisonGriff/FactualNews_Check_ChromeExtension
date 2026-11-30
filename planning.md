@@ -17,7 +17,7 @@
 
 ## 3. UX and interface improvements
 - [ ] Refine the popup layout so it is clearer and more readable on smaller screens
-- [ ] Improve the inline credibility badge design for visibility without being intrusive
+- [x] Improve the inline credibility badge design for visibility without being intrusive
 - [ ] Add support for collapsed/expanded details with better visual hierarchy
 - [x] Add a lightweight “learn more” or “why this result?” explanation flow
 - [x] Ensure the Hide on this site feature is easy to understand and discover
