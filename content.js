@@ -394,9 +394,9 @@ async function loadCss() {
 
 function fallbackCss() {
   return `
-    .fnd-pill, .fnd-card { font: 16px/1.4 Segoe UI, Arial, sans-serif; background: #fff; color: #14202b; border: 2px solid #64748b; border-radius: 16px; }
+    .fnd-pill, .fnd-card { font: 16px/1.4 Segoe UI, Arial, sans-serif; background: #fffcf7; color: #4a2e27; border: 2px solid #e7d5c0; border-radius: 16px; }
     .fnd-pill { min-height: 48px; padding: 10px 14px; }
     .fnd-card { width: min(340px, calc(100vw - 32px)); padding: 14px; }
-    a { color: #0b4f6c; }
+    a { color: #a74728; }
   `;
 }

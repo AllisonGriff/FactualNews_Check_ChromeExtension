@@ -1,24 +1,24 @@
 :root {
   color-scheme: light;
-  --bg-1: #f4f7fb;
-  --bg-2: #edf6f1;
-  --ink: #17212b;
-  --muted: #536777;
-  --line: #dfe7ee;
-  --card: rgba(255, 255, 255, 0.88);
-  --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-  --high: #0d6b3a;
-  --high-bg: #e5f6ec;
-  --caution: #8a5a00;
-  --caution-bg: #fff4d6;
-  --risk: #9d1c1c;
-  --risk-bg: #fdecec;
-  --satire: #5b21b6;
-  --satire-bg: #f3e8ff;
-  --neutral: #334155;
-  --neutral-bg: #f1f5f9;
-  --accent: #0f766e;
-  --accent-soft: #dff7f4;
+  --bg-1: #fff9f0;
+  --bg-2: #f7e8d6;
+  --ink: #4a2e27;
+  --muted: #735c50;
+  --line: #e7d5c0;
+  --card: rgba(255, 252, 247, 0.94);
+  --shadow: 0 12px 28px rgba(83, 45, 27, 0.12);
+  --high: #53651f;
+  --high-bg: #f0f1d9;
+  --caution: #915009;
+  --caution-bg: #fff0cc;
+  --risk: #9b3030;
+  --risk-bg: #fbe4dc;
+  --satire: #873e58;
+  --satire-bg: #f7e4e8;
+  --neutral: #6d5142;
+  --neutral-bg: #f2e7da;
+  --accent: #a74728;
+  --accent-soft: #f9ddca;
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +33,7 @@ body {
   overflow: auto;
   margin: 0;
   padding: 14px;
-  background: linear-gradient(180deg, #f6fbff 0%, #eef5f2 100%);
+  background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
   color: var(--ink);
   font: 15px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
@@ -70,9 +70,9 @@ h2 {
 .popup-header {
   position: relative;
   padding: 16px 16px 14px;
-  border: 1px solid rgba(15, 118, 110, 0.12);
+  border: 1px solid rgba(167, 71, 40, 0.18);
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(37, 99, 235, 0.05));
+  background: linear-gradient(135deg, #fff8ed, #f9e2cb);
   box-shadow: var(--shadow);
 }
 
@@ -82,7 +82,7 @@ h2 {
   inset: 0 auto 0 0;
   width: 6px;
   border-radius: 18px 0 0 18px;
-  background: linear-gradient(180deg, var(--accent), #5ec3b5);
+  background: linear-gradient(180deg, var(--accent), #e57a3b);
 }
 
 .popup-header p,
@@ -126,8 +126,8 @@ h2 {
   flex-wrap: wrap;
   padding: 10px 12px;
   border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(234, 247, 243, 0.8));
+  border: 1px solid rgba(167, 71, 40, 0.18);
+  background: linear-gradient(135deg, #fffdf8, #faead8);
 }
 
 .score {
@@ -167,9 +167,9 @@ h2 {
 
 .headline {
   padding: 10px 12px;
-  border-left: 3px solid rgba(15, 118, 110, 0.45);
+  border-left: 3px solid rgba(167, 71, 40, 0.55);
   border-radius: 10px;
-  background: rgba(15, 118, 110, 0.04);
+  background: rgba(167, 71, 40, 0.06);
   font-style: italic;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -200,17 +200,17 @@ li + li {
 .links a {
   display: block;
   padding: 8px 10px;
-  border: 1px solid rgba(15, 118, 110, 0.10);
+  border: 1px solid rgba(167, 71, 40, 0.17);
   border-radius: 10px;
-  background: rgba(255,255,255,0.6);
-  color: #0f4d68;
+  background: rgba(255, 248, 237, 0.85);
+  color: var(--accent);
   text-decoration: none;
   font-weight: 700;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .links a:hover {
-  border-color: rgba(15, 118, 110, 0.24);
+  border-color: rgba(167, 71, 40, 0.42);
   transform: translateY(-1px);
 }
 
@@ -226,7 +226,7 @@ li + li {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255,255,255,0.7);
+  background: rgba(255, 252, 247, 0.82);
   font-weight: 700;
 }
 
@@ -243,25 +243,25 @@ button {
   padding: 10px 14px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), #2aa594);
+  background: linear-gradient(135deg, var(--accent), #b9532d);
   color: #fff;
   font: inherit;
   font-weight: 700;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 12px 20px rgba(15, 118, 110, 0.22);
+  box-shadow: 0 12px 20px rgba(126, 57, 33, 0.22);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 22px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 14px 22px rgba(126, 57, 33, 0.27);
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid rgba(12, 99, 132, 0.32);
+  outline: 3px solid rgba(167, 71, 40, 0.36);
   outline-offset: 2px;
 }
 
