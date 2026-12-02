@@ -29,8 +29,7 @@ html {
 
 body {
   width: 380px;
-  max-height: 620px;
-  overflow: auto;
+  overflow: hidden;
   margin: 0;
   padding: 14px;
   background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
@@ -39,11 +38,10 @@ body {
 }
 
 .content-frame {
-  height: 520px;
-  min-height: 220px;
-  max-height: 580px;
+  height: min(520px, calc(100vh - 28px));
+  max-height: min(572px, calc(100vh - 28px));
+  min-height: 0;
   overflow: auto;
-  resize: vertical;
   padding-right: 4px;
 }
 
@@ -243,7 +241,7 @@ button {
   padding: 10px 14px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), #b9532d);
+  background: linear-gradient(135deg, var(--accent), #b34a29);
   color: #fff;
   font: inherit;
   font-weight: 700;
