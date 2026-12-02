@@ -10,17 +10,17 @@
   --fnd-card: #fffcf7;
   --fnd-surface: #fff8ed;
   --fnd-border: #e7d5c0;
-  --fnd-accent: #a74728;
-  --fnd-high: #53651f;
-  --fnd-high-bg: #f0f1d9;
-  --fnd-caution: #915009;
-  --fnd-caution-bg: #fff0cc;
-  --fnd-risk: #9b3030;
-  --fnd-risk-bg: #fbe4dc;
-  --fnd-satire: #873e58;
-  --fnd-satire-bg: #f7e4e8;
-  --fnd-neutral: #6d5142;
-  --fnd-neutral-bg: #f2e7da;
+  --fnd-accent: #71364c;
+  --fnd-high: #315b73;
+  --fnd-high-bg: #e4f0f5;
+  --fnd-caution: #76531c;
+  --fnd-caution-bg: #f5eddb;
+  --fnd-risk: #8d3345;
+  --fnd-risk-bg: #f5e5e8;
+  --fnd-satire: #684b78;
+  --fnd-satire-bg: #eee7f2;
+  --fnd-neutral: #62534d;
+  --fnd-neutral-bg: #eee9e5;
   font-size: 15px;
   color: var(--fnd-ink);
 }
@@ -232,17 +232,17 @@
 
 .fnd-author-evaluation {
   padding: 9px 11px;
-  border-left: 3px solid rgba(167, 71, 40, 0.38);
+  border-left: 3px solid rgba(113, 54, 76, 0.38);
   border-radius: 9px;
-  background: rgba(167, 71, 40, 0.06);
+  background: rgba(113, 54, 76, 0.06);
   font-size: 13px;
 }
 
 .fnd-headline {
   padding: 10px 12px;
-  border-left: 3px solid rgba(167, 71, 40, 0.42);
+  border-left: 3px solid rgba(113, 54, 76, 0.42);
   border-radius: 10px;
-  background: rgba(167, 71, 40, 0.05);
+  background: rgba(113, 54, 76, 0.05);
   font-style: italic;
 }
 

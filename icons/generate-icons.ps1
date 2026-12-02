@@ -8,7 +8,7 @@ $iconDirectory = $PSScriptRoot
 $masterSize = 1024
 $ink = [System.Drawing.ColorTranslator]::FromHtml('#4A2E27')
 $paper = [System.Drawing.ColorTranslator]::FromHtml('#FFF8ED')
-$glass = [System.Drawing.ColorTranslator]::FromHtml('#E57A3B')
+$glass = [System.Drawing.ColorTranslator]::FromHtml('#B56A78')
 
 function New-RoundedPath([single]$x, [single]$y, [single]$width, [single]$height, [single]$radius) {
     $path = [System.Drawing.Drawing2D.GraphicsPath]::new()
