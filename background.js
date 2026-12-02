@@ -9,10 +9,12 @@ importScripts("analyzer.js");
 
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const CACHE_LIMIT = 80;
+const SCORE_CACHE_VERSION = 4;
 const AUTHOR_REGISTRY_URL =
   "https://raw.githubusercontent.com/AllisonGriff/FactualNews_Check_ChromeExtension/master/author-registry.json";
 const AUTHOR_REGISTRY_TTL_MS = 6 * 60 * 60 * 1000;
 const AUTHOR_REGISTRY_MAX_BYTES = 2 * 1024 * 1024;
+let bundledRegistryPromise;
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || typeof message.type !== "string") return;
@@ -39,7 +41,13 @@ async function analyzeCached(page, bypassCache) {
   }
 
   const domain = FNDAnalyzer.normalizeDomain(page.domain || page.url);
-  const cacheKey = `${stripTracking(page.url)}|${String(page.headline || "").slice(0, 160)}|${String(page.author || "").slice(0, 120)}|${String(page.authorUrl || "").slice(0, 500)}`;
+  const cacheKey = [
+    SCORE_CACHE_VERSION,
+    stripTracking(page.url),
+    String(page.headline || "").slice(0, 160),
+    String(page.author || "").slice(0, 120),
+    String(page.authorUrl || "").slice(0, 500),
+  ].join("|");
 
   if (!bypassCache) {
     const cached = await readCache(cacheKey);
@@ -56,24 +64,14 @@ async function lookupAuthor(page, bypassCache) {
   const name = String(page.author || "").replace(/\s+/g, " ").trim();
   if (!name) return { status: "not-found" };
 
-  const registry = await readAuthorRegistry(bypassCache);
-  if (!registry) return { status: "unavailable" };
-
   const authorUrl = normalizeAuthorUrl(page.authorUrl);
   const domain = FNDAnalyzer.normalizeDomain(page.domain || page.url);
-  const records = registry.authors.filter(isValidAuthorRecord);
-
-  let matches = [];
-  if (authorUrl) {
-    matches = records.filter((record) => record.profileUrls.some((url) => normalizeAuthorUrl(url) === authorUrl));
-  }
+  const bundled = await readBundledAuthorRegistry();
+  let matches = findAuthorMatches(bundled, name, authorUrl, domain);
   if (!matches.length) {
-    const normalizedName = normalizeAuthorName(name);
-    matches = records.filter((record) => {
-      const nameMatches = [record.name, ...record.aliases].some((value) => normalizeAuthorName(value) === normalizedName);
-      const publisherMatches = record.publisherDomains.some((value) => domainMatches(domain, value));
-      return nameMatches && publisherMatches;
-    });
+    const registry = await readAuthorRegistry(bypassCache);
+    if (!registry) return { status: "unavailable" };
+    matches = findAuthorMatches(registry, name, authorUrl, domain);
   }
 
   // Ambiguous identities are treated as unlisted rather than guessed.
@@ -87,6 +85,34 @@ async function lookupAuthor(page, bypassCache) {
     evidence: record.evidence,
     reviewedAt: record.reviewedAt,
   };
+}
+
+function findAuthorMatches(registry, name, authorUrl, domain) {
+  const records = (registry?.authors || []).filter(isValidAuthorRecord);
+  if (authorUrl) {
+    const profileMatches = records.filter((record) =>
+      (record.profileUrls || []).some((url) => normalizeAuthorUrl(url) === authorUrl)
+    );
+    if (profileMatches.length) return profileMatches;
+  }
+
+  const normalizedName = normalizeAuthorName(name);
+  return records.filter((record) => {
+    const nameMatches = [record.name, ...(record.aliases || [])].some((value) => normalizeAuthorName(value) === normalizedName);
+    const publisherMatches = (record.publisherDomains || []).some((value) => domainMatches(domain, value));
+    return nameMatches && publisherMatches;
+  });
+}
+
+function readBundledAuthorRegistry() {
+  bundledRegistryPromise ??= fetch(chrome.runtime.getURL("author-registry.json"))
+    .then(async (response) => {
+      if (!response.ok) return null;
+      const registry = await response.json();
+      return isValidRegistry(registry) ? registry : null;
+    })
+    .catch(() => null);
+  return bundledRegistryPromise;
 }
 
 async function readAuthorRegistry(bypassCache) {

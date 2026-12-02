@@ -90,8 +90,8 @@
 
     const author =
       meta('meta[name="author"]') ||
-      meta('meta[property="article:author"]') ||
       jsonAuthor.name ||
+      meta('meta[property="article:author"]') ||
       document.querySelector('[rel="author"], [itemprop="author"]')?.innerText ||
       "";
 

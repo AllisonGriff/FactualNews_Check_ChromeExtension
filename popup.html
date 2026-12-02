@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fake News Detector</title>
+    <title>NewsFacts</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main class="content-frame">
     <header class="popup-header">
-      <h1>Fake News Detector</h1>
-      <p id="domain">Checking this tab…</p>
+      <h1>NewsFacts</h1>
+      <p id="domain" tabindex="-1">Checking this tab…</p>
     </header>
 
     <section id="panel-loading" aria-live="polite">Checking this page…</section>
@@ -20,7 +20,7 @@
     </section>
 
     <section id="panel-error" hidden>
-      <p>This page could not be checked. Reload it, then open this popup again.</p>
+      <p>This page could not be checked. Try again, or reload the article tab.</p>
     </section>
 
     <section id="panel-result" hidden>
@@ -30,14 +30,17 @@
       </div>
       <p id="headline" class="headline" hidden></p>
       <p id="summary"></p>
-
-      <h2>Risk flags</h2>
-      <ul id="flags"></ul>
+      <p class="note">Use this estimate as a starting point for fact-checking.</p>
+      <button id="listen" class="listen-button" type="button">Listen to analysis</button>
+      <p id="listen-status" class="listen-status" role="status" aria-live="polite"></p>
 
       <div id="why-wrap">
         <h2>Why this score</h2>
         <ul id="factors"></ul>
       </div>
+
+      <h2>Risk flags</h2>
+      <ul id="flags"></ul>
 
       <div id="author-wrap">
         <h2>Author track record</h2>
@@ -59,9 +62,8 @@
         <span>Show the floating overlay</span>
       </label>
 
-      <button id="refresh" type="button">Check again</button>
-      <p class="note">Automated estimate from the site and the headline. Not a fact-check.</p>
     </section>
+    <button id="refresh" type="button" aria-live="polite" hidden>Check again</button>
     </main>
 
     <script src="popup.js"></script>

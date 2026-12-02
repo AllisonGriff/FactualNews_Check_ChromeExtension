@@ -2,7 +2,7 @@
   "version": 1,
   "_comments": [
     "JSON does not support // comments. These _comments are documentation fields ignored by the extension.",
-    "Add one object to authors for each reviewed author. Use a real assessment and supporting evidence for real people; the two entries below are fictional examples.",
+    "Add one object to authors for each reviewed author. Use a real assessment and supporting evidence for real people. Avery Example and Morgan Sample are fictional examples.",
     "profileUrls should contain full HTTPS author-page URLs. If no URL matches, an exact name or alias can match only on a listed publisher domain.",
     "scoreAdjustment must be an integer from -10 to 10. Use reviewedAt in YYYY-MM-DD format. An unlisted or ambiguous author receives no adjustment."
   ],
@@ -14,9 +14,326 @@
     "scoreAdjustment": "Reviewed author adjustment, an integer from -10 to 10.",
     "summary": "Short, plain-language explanation shown to the user.",
     "evidence": "Specific support for the assessment, shown to the user.",
+    "evidenceUrls": "Optional source links documenting the author's articles or role.",
     "reviewedAt": "Date the assessment was last reviewed, in YYYY-MM-DD format."
   },
   "authors": [
+    {
+      "name": "Timothy Gardner",
+      "aliases": [
+        "By Timothy Gardner"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "reuters.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Reuters articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Reuters articles found in this search credit Timothy Gardner.",
+      "evidenceUrls": [
+        "https://www.investing.com/news/commodities-news/trumps-energy-department-pick-to-call-for-more-lng-and-nuclear-power-3813711",
+        "https://www.investing.com/news/stock-market-news/us-axes-24-clean-energy-projects-including-at-exxons-baytown-4073296"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Jonathan Stempel",
+      "aliases": [
+        "By Jonathan Stempel"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "reuters.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Reuters articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Reuters articles found in this search credit Jonathan Stempel.",
+      "evidenceUrls": [
+        "https://www.investing.com/news/stock-market-news/sec-wins-dismissal-of-lawsuit-challenging-tighter-rules-on-shareholder-proposals-4084063",
+        "https://ca.investing.com/news/stock-market-news/hershey-nestle-other-cocoa-companies-defeat-appeal-of-child-slavery-lawsuit-4112829"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Patricia Zengerle",
+      "aliases": [
+        "By Patricia Zengerle"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "reuters.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Reuters articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Reuters articles found in this search credit Patricia Zengerle.",
+      "evidenceUrls": [
+        "https://www.investing.com/news/economy-news/us-senate-pushes-toward-aid-public-broadcasting-cuts-sought-by-trump-4138203",
+        "https://www.investing.com/news/world-news/us-senate-committee-approves-trumps-un-envoy-pick-nomination-heads-to-full-vote-4151721"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Nandita Bose",
+      "aliases": [
+        "By Nandita Bose"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "reuters.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Reuters articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Reuters articles found in this search credit Nandita Bose.",
+      "evidenceUrls": [
+        "https://www.investing.com/news/forex-news/trump-signs-order-to-establish-strategic-bitcoin-reserve-white-house-crypto-czar-says-3913924",
+        "https://www.investing.com/news/stock-market-news/netflix-warner-bros-bonds-among-100-million-purchased-by-trump-4453122"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Jeff Mason",
+      "aliases": [
+        "By Jeff Mason"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "reuters.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Reuters articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Reuters articles found in this search credit Jeff Mason.",
+      "evidenceUrls": [
+        "https://www.investing.com/news/economy-news/trump-grapples-with-political-setback-after-democrats-ride-voter-fury-over-prices-4335872",
+        "https://www.investing.com/news/stock-market-news/trump-meets-corporate-america-as-economic-fears-nip-stocks-3919864"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Matt O'Brien",
+      "aliases": [
+        "By Matt O'Brien"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "apnews.com",
+        "ap.org"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Associated Press articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Associated Press articles found in this search credit Matt O'Brien.",
+      "evidenceUrls": [
+        "https://www.ap.org/media-center/ap-in-the-news/2025/google-signs-deal-with-ap-to-deliver-up-to-date-news-through-its-gemini-ai-chatbot/",
+        "https://www.ap.org/news-highlights/best-of-the-week/honorable-mention/2024/illness-took-away-her-voice-ai-created-a-replica-she-carries-in-her-phone/"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "JoNel Aleccia",
+      "aliases": [
+        "By JoNel Aleccia"
+      ],
+      "profileUrls": [],
+      "publisherDomains": [
+        "apnews.com",
+        "ap.org"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple Associated Press articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct Associated Press articles found in this search credit JoNel Aleccia.",
+      "evidenceUrls": [
+        "https://www.ap.org/news-highlights/spotlights/2025/advice-to-feed-babies-peanuts-early-and-often-helped-thousands-of-kids-avoid-allergies/",
+        "https://www.ap.org/news-highlights/spotlights/2025/fda-bans-red-dye-no-3-from-foods/"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Hannah Devlin",
+      "aliases": [
+        "By Hannah Devlin"
+      ],
+      "profileUrls": [
+        "https://www.theguardian.com/profile/hannah-devlin"
+      ],
+      "publisherDomains": [
+        "theguardian.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple The Guardian articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct The Guardian articles found in this search credit Hannah Devlin.",
+      "evidenceUrls": [
+        "https://www.theguardian.com/society/2026/aug/26/women-hrt-lower-risk-dementia-study",
+        "https://www.theguardian.com/science/2026/aug/26/shingles-vaccine-lower-risk-heart-attack-stroke-study"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Pippa Neill",
+      "aliases": [
+        "By Pippa Neill"
+      ],
+      "profileUrls": [
+        "https://www.theguardian.com/profile/pippa-neill"
+      ],
+      "publisherDomains": [
+        "theguardian.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple The Guardian articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct The Guardian articles found in this search credit Pippa Neill.",
+      "evidenceUrls": [
+        "https://www.theguardian.com/world/2026/nov/11/bird-flu-poultry-captive-birds-kept-inside-england-scotland",
+        "https://www.theguardian.com/environment/2026/nov/13/right-to-make-green-challenges-planning-decisions-under-threat-aarhus-convention"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Sandra Laville",
+      "aliases": [
+        "By Sandra Laville"
+      ],
+      "profileUrls": [
+        "https://www.theguardian.com/profile/sandralaville"
+      ],
+      "publisherDomains": [
+        "theguardian.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple The Guardian articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct The Guardian articles found in this search credit Sandra Laville.",
+      "evidenceUrls": [
+        "https://www.theguardian.com/environment/2026/nov/26/ghana-waste-tip-faulty-electrical-goods-uk-supermarkets-returns",
+        "https://www.theguardian.com/environment/2026/nov/27/natural-england-objected-datacentre-ministers-abolish-bristol"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Nicola Davis",
+      "aliases": [
+        "By Nicola Davis"
+      ],
+      "profileUrls": [
+        "https://www.theguardian.com/profile/nicola-davis"
+      ],
+      "publisherDomains": [
+        "theguardian.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple The Guardian articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct The Guardian articles found in this search credit Nicola Davis.",
+      "evidenceUrls": [
+        "https://www.theguardian.com/society/2026/nov/29/help-neets-into-work-or-education-to-limit-impact-of-shrinking-population-experts-say",
+        "https://www.theguardian.com/world/2026/oct/22/shamonda-virus-detected-in-human-first-time-france"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Lisa Cox",
+      "aliases": [
+        "By Lisa Cox"
+      ],
+      "profileUrls": [
+        "https://www.theguardian.com/profile/lisa-cox"
+      ],
+      "publisherDomains": [
+        "theguardian.com"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple The Guardian articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct The Guardian articles found in this search credit Lisa Cox.",
+      "evidenceUrls": [
+        "https://www.theguardian.com/australia-news/2026/nov/24/campaigners-urge-albanese-government-to-reject-climate-bomb-coalmine-expansion-after-cop31",
+        "https://www.theguardian.com/australia-news/2025/apr/22/santos-barossa-field-offshore-gas-project-final-approval-environment-climate-bomb-claims-ntwnfb"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Lori Robertson",
+      "aliases": [
+        "By Lori Robertson"
+      ],
+      "profileUrls": [
+        "https://www.factcheck.org/author/lori-robertson/"
+      ],
+      "publisherDomains": [
+        "factcheck.org"
+      ],
+      "scoreAdjustment": 0,
+      "summary": "Appears in multiple FactCheck.org articles. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "Two distinct FactCheck.org articles found in this search credit Lori Robertson.",
+      "evidenceUrls": [
+        "https://www.factcheck.org/2026/11/factchecking-trumps-post-election-60-minutes-interview/",
+        "https://www.factcheck.org/2026/11/common-themes-in-the-2026-midterms/"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "David Shepardson",
+      "aliases": ["By David Shepardson"],
+      "profileUrls": ["https://www.reuters.com/authors/david-shepardson/"],
+      "publisherDomains": ["reuters.com"],
+      "scoreAdjustment": 0,
+      "summary": "Reuters correspondent covering transportation and telecommunications. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "KCRW identifies Shepardson as a Reuters correspondent. Six distinct Reuters reports found in this search credit him.",
+      "evidenceUrls": [
+        "https://www.kcrw.com/guest/david-shepardson",
+        "https://www.investing.com/news/stock-market-news/us-opens-national-security-probe-into-imported-commercial-jets-engines-4037561",
+        "https://www.investing.com/news/commodities-news/us-formally-accepts-luxury-jet-from-qatar-for-trump--new-york-times-4057876",
+        "https://www.investing.com/news/world-news/us-aims-to-ban-chinese-technology-in-undersea-telecommunications-cables-4138343",
+        "https://www.investing.com/news/stock-market-news/trumps-fcc-chair-carr-uses-old-powers-in-new-ways-to-rein-in-media-companies-4246504",
+        "https://www.investing.com/news/stock-market-news/federal-communications-commission-chair-denies-targeting-broadcast-critics-4264273",
+        "https://www.investing.com/news/stock-market-news/us-fcc-votes-to-advance-wireless-spectrum-auction-avoid-aviation-standoff-4371083"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Seth Borenstein",
+      "aliases": ["By Seth Borenstein"],
+      "profileUrls": ["https://apnews.com/author/seth-borenstein"],
+      "publisherDomains": ["apnews.com"],
+      "scoreAdjustment": 0,
+      "summary": "Associated Press science writer covering climate and other science topics. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "NYU identifies Borenstein as an Associated Press science writer. Seven distinct Associated Press stories found in this search credit him.",
+      "evidenceUrls": [
+        "https://www.stern.nyu.edu/experience-stern/about/departments-centers-initiatives/climate-finance/climate-economics-journalism-fellowship-0/prior-cohort-2024",
+        "https://apnews.com/article/2c44da947d4b892448d18b61202a1457",
+        "https://apnews.com/article/ae2b053b434c4dd3767bbec2442d874a",
+        "https://apnews.com/article/797aae046df8165f5f8be7d3f40a8b74",
+        "https://apnews.com/article/2e8db903deabd015f608e45204a19bf0",
+        "https://apnews.com/article/6e5297e12868aaf797529bb755268818",
+        "https://apnews.com/article/552dfe3cca346a5714b78ba491867ccc",
+        "https://apnews.com/article/5dd0dcb49a7ead488e221e8c5d9edc8f"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Damian Carrington",
+      "aliases": ["By Damian Carrington"],
+      "profileUrls": ["https://www.theguardian.com/profile/damiancarrington"],
+      "publisherDomains": ["theguardian.com"],
+      "scoreAdjustment": 0,
+      "summary": "The Guardian's environment editor. Publication frequency alone does not establish credibility, so this author has no score adjustment.",
+      "evidence": "The Guardian identifies Carrington as an environment editor. Six distinct Guardian articles found in this search carry his byline.",
+      "evidenceUrls": [
+        "https://www.theguardian.com/profile/damiancarrington",
+        "https://www.theguardian.com/environment/2026/aug/31/turkmenistan-methane-leaks-un-alerts-mars",
+        "https://www.theguardian.com/environment/2026/oct/10/climate-crisis-putting-world-best-surf-breaks-at-risk",
+        "https://www.theguardian.com/environment/2026/sep/23/el-nino-450000-extra-deaths-six-months",
+        "https://www.theguardian.com/environment/2026/mar/17/revealed-world-worst-methane-leaks-global-heating",
+        "https://www.theguardian.com/environment/2026/jan/21/carbon-dioxide-co2-emissions-fossil-fuel-firms-study",
+        "https://www.theguardian.com/environment/2026/aug/26/deaths-england-hottest-days-extreme-weather"
+      ],
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "name": "Andrew Freedman",
+      "aliases": ["Andrew Freedman, CNN", "By Andrew Freedman", "By Andrew Freedman, CNN"],
+      "profileUrls": [],
+      "publisherDomains": ["cnn.com"],
+      "scoreAdjustment": 8,
+      "summary": "High confidence for climate and weather reporting. Cross-check policy framing against primary data and independent reporting.",
+      "evidence": "CNN's April 2025 hiring announcement documents Freedman's senior climate reporting role, his previous work at Axios and The Washington Post, and a 2024 climate reporting award. Columbia Climate School documents more than 15 years of climate and weather reporting and a master's in Climate and Society.",
+      "reviewedAt": "2026-12-02"
+    },
     {
       "name": "Avery Example",
       "aliases": [],

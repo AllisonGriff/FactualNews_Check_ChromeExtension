@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Fake News Detector",
+  "name": "NewsFacts",
   "version": "0.1.0",
-  "description": "Shows a live credibility score for the news page you are reading.",
+  "description": "Shows a credibility estimate and explains the signals behind it.",
   "minimum_chrome_version": "109",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["https://raw.githubusercontent.com/"],
   "action": {
-    "default_title": "Fake News Detector",
+    "default_title": "NewsFacts",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

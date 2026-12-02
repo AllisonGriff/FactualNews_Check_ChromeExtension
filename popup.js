@@ -25,8 +25,94 @@ const sourcesWrap = document.querySelector("#sources-wrap");
 const enabledNode = document.querySelector("#enabled");
 const overlayEnabledNode = document.querySelector("#overlay-enabled");
 const refreshNode = document.querySelector("#refresh");
+const listenNode = document.querySelector("#listen");
+const listenStatusNode = document.querySelector("#listen-status");
 
 let currentDomain = "";
+let checking = false;
+let currentResult = null;
+let currentSpeech = null;
+
+const speechAvailable = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+if (!speechAvailable) {
+  listenNode.disabled = true;
+  listenStatusNode.textContent = "Speech playback is unavailable in this browser.";
+}
+
+listenNode.addEventListener("click", () => {
+  if (currentSpeech) {
+    stopListening();
+    return;
+  }
+  if (!currentResult || !speechAvailable) return;
+
+  const utterance = new SpeechSynthesisUtterance(analysisNarration(currentResult));
+  utterance.lang = "en-US";
+  currentSpeech = utterance;
+  listenNode.textContent = "Stop listening";
+  listenStatusNode.textContent = "Playing analysis.";
+  utterance.onend = () => finishListening(utterance);
+  utterance.onerror = (event) => {
+    if (currentSpeech !== utterance) return;
+    finishListening(utterance);
+    if (event.error !== "canceled" && event.error !== "interrupted") {
+      listenStatusNode.textContent = "Could not play the analysis. Check your device's speech settings and try again.";
+    }
+  };
+  try {
+    window.speechSynthesis.speak(utterance);
+  } catch (_error) {
+    finishListening(utterance);
+    listenStatusNode.textContent = "Could not play the analysis. Check your device's speech settings and try again.";
+  }
+});
+
+function finishListening(utterance) {
+  if (currentSpeech !== utterance) return;
+  currentSpeech = null;
+  listenNode.textContent = "Listen to analysis";
+  listenStatusNode.textContent = "";
+}
+
+function stopListening() {
+  if (!currentSpeech) return;
+  const utterance = currentSpeech;
+  finishListening(utterance);
+  window.speechSynthesis.cancel();
+}
+
+function analysisNarration(result) {
+  const parts = [
+    "NewsFacts analysis.",
+    result.domain ? `Site: ${result.domain}.` : "",
+    result.headline ? `Headline: ${result.headline}.` : "",
+    result.score == null ? result.label : `Credibility estimate: ${result.score} out of 100. ${result.label}.`,
+    result.summary,
+  ];
+  if (result.factors?.length) {
+    parts.push("Why this score: Starts at 50.");
+    result.factors.forEach((factor) => {
+      const direction = factor.impact > 0 ? "plus" : "minus";
+      parts.push(`${direction} ${Math.abs(factor.impact)} points: ${factor.label}.`);
+    });
+  }
+  if (result.flags?.length) {
+    parts.push(`Risk flags: ${result.flags.map((flag) => flag.label).join(". ")}.`);
+  } else {
+    parts.push("No major risk flags.");
+  }
+  if (result.authorEvaluation?.message) {
+    parts.push(`Author track record: ${result.authorEvaluation.message}`);
+    if (result.authorEvaluation.evidence) parts.push(`Evidence: ${result.authorEvaluation.evidence}`);
+    if (result.authorEvaluation.reviewedAt) parts.push(`Reviewed: ${result.authorEvaluation.reviewedAt}.`);
+  }
+  const sources = (result.sources || []).filter((source) => isSafeSource(source.url));
+  if (sources.length) parts.push(`Check the story using the links to ${sources.map((source) => source.name).join(", ")}.`);
+  parts.push("Use this estimate as a starting point for fact-checking.");
+  return parts.filter(Boolean).join(" ");
+}
+
+window.addEventListener("pagehide", stopListening);
 
 enabledNode.addEventListener("change", async () => {
   if (!currentDomain) return;
@@ -52,7 +138,7 @@ overlayEnabledNode.addEventListener("change", async () => {
 });
 
 refreshNode.addEventListener("click", () => {
-  load(true);
+  if (!checking) load(true);
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -73,8 +159,14 @@ chrome.storage.local.get({ overlayEnabled: true }).then(({ overlayEnabled }) => 
 load(false);
 
 async function load(bypassCache) {
-  show("loading");
-  domainNode.textContent = "Checking this tab…";
+  checking = true;
+  stopListening();
+  if (bypassCache) {
+    refreshNode.setAttribute("aria-disabled", "true");
+    refreshNode.textContent = "Checking…";
+  } else {
+    show("loading");
+  }
 
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -102,6 +194,9 @@ async function load(bypassCache) {
   } catch (_error) {
     domainNode.textContent = "Something went wrong";
     show("error");
+  } finally {
+    checking = false;
+    refreshNode.removeAttribute("aria-disabled");
   }
 }
 
@@ -124,9 +219,10 @@ async function extractPage(tabId) {
 }
 
 function render(result, enabled) {
+  currentResult = result;
   domainNode.textContent = result.domain || "Unknown site";
   panels.result.className = result.status;
-  scoreNode.textContent = result.score == null ? "—" : `${result.score}%`;
+  scoreNode.textContent = result.score == null ? "—" : `${result.score}/100`;
   statusNode.textContent = result.label;
   statusNode.className = `status ${result.status}`;
   summaryNode.textContent = result.summary;
@@ -191,6 +287,10 @@ function show(name) {
   Object.entries(panels).forEach(([key, panel]) => {
     panel.hidden = key !== name;
   });
+  const canRecheck = name === "result" || name === "error";
+  if (!canRecheck && document.activeElement === refreshNode) domainNode.focus();
+  refreshNode.hidden = !canRecheck;
+  refreshNode.textContent = name === "error" ? "Try again" : "Check again";
 }
 
 function isSafeSource(url) {

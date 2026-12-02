@@ -13,11 +13,11 @@
   --fnd-accent: #71364c;
   --fnd-high: #315b73;
   --fnd-high-bg: #e4f0f5;
-  --fnd-caution: #76531c;
-  --fnd-caution-bg: #f5eddb;
+  --fnd-caution: #755061;
+  --fnd-caution-bg: #f2e8ed;
   --fnd-risk: #8d3345;
   --fnd-risk-bg: #f5e5e8;
-  --fnd-satire: #684b78;
+  --fnd-satire: #584787;
   --fnd-satire-bg: #eee7f2;
   --fnd-neutral: #62534d;
   --fnd-neutral-bg: #eee9e5;
@@ -114,11 +114,6 @@
   background: linear-gradient(180deg, var(--fnd-card), var(--fnd-surface));
   box-shadow: 0 18px 42px rgba(74, 46, 39, 0.18);
 }
-
-.fnd-card.fnd-high { border-color: rgba(83, 101, 31, 0.25); }
-.fnd-card.fnd-caution { border-color: rgba(145, 80, 9, 0.25); }
-.fnd-card.fnd-risk { border-color: rgba(155, 48, 48, 0.25); }
-.fnd-card.fnd-satire { border-color: rgba(135, 62, 88, 0.25); }
 
 .fnd-header,
 .fnd-score-row,
@@ -287,10 +282,17 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+.fnd-pill:focus-visible {
+  box-shadow: 0 0 0 3px var(--fnd-card);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fnd-pill,
-  .fnd-card {
+  .fnd-pill {
     transition: none;
+  }
+
+  .fnd-pill:hover {
+    transform: none;
   }
 }
 

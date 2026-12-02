@@ -6,7 +6,7 @@
 if (!globalThis.__FND_STARTED) {
   globalThis.__FND_STARTED = true;
   init().catch((error) => {
-    console.warn("[Fake News Detector]", error);
+    console.warn("[NewsFacts]", error);
   });
 }
 
@@ -118,7 +118,7 @@ async function init() {
       }
       paint();
     } catch (error) {
-      console.warn("[Fake News Detector]", error);
+      console.warn("[NewsFacts]", error);
     }
   }
 
@@ -195,7 +195,7 @@ function createHost() {
   const host = document.createElement("div");
   host.id = "fake-news-detector-root";
   host.setAttribute("role", "complementary");
-  host.setAttribute("aria-label", "Fake News Detector credibility score");
+  host.setAttribute("aria-label", "NewsFacts credibility estimate");
   [
     ["position", "fixed"],
     ["bottom", "calc(12px + env(safe-area-inset-bottom, 0px))"],
@@ -259,7 +259,7 @@ function buildExpanded(result, handlers) {
   header.className = "fnd-header";
   const title = document.createElement("div");
   title.className = "fnd-title";
-  title.textContent = "Fake News Detector";
+  title.textContent = "NewsFacts";
   const shrink = document.createElement("button");
   shrink.type = "button";
   shrink.className = "fnd-text-btn";
@@ -313,7 +313,7 @@ function buildExpanded(result, handlers) {
 
   const note = document.createElement("p");
   note.className = "fnd-note";
-  note.textContent = "Automated estimate from the site and the headline. Not a fact-check.";
+  note.textContent = "Use this estimate as a starting point for fact-checking.";
 
   card.append(hide, note);
   card.addEventListener("keydown", (event) => {
@@ -470,9 +470,10 @@ function fallbackCss() {
     .fnd-pill-copy { display: grid; line-height: 1.15; text-align: left; }
     .fnd-pill-kicker { color: #735c50; font-size: 11px; }
     .fnd-pill-label { font-size: 14px; font-weight: 700; }
-    .fnd-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #a74728; }
+    .fnd-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #71364c; }
     .fnd-pill-chevron { width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(135deg); }
     .fnd-card { box-sizing: border-box; width: min(340px, calc(100vw - 32px)); max-width: 100%; padding: 14px; }
-    a { color: #a74728; }
+    a { color: #71364c; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #71364c; outline-offset: 2px; }
   `;
 }
