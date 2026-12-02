@@ -38,9 +38,8 @@ body {
 }
 
 .content-frame {
-  height: min(520px, calc(100vh - 28px));
-  max-height: min(572px, calc(100vh - 28px));
-  min-height: 0;
+  height: 520px;
+  max-height: 572px;
   overflow: auto;
   padding-right: 4px;
 }
