@@ -86,8 +86,20 @@
     "straitstimes.com",
     "smh.com.au",
     "theage.com.au",
+    // New Zealand national, regional, and business news.
     "stuff.co.nz",
     "rnz.co.nz",
+    "nzherald.co.nz",
+    "1news.co.nz",
+    "newsroom.co.nz",
+    "thespinoff.co.nz",
+    "odt.co.nz",
+    "thepost.co.nz",
+    "thepress.co.nz",
+    "waikatotimes.co.nz",
+    "businessdesk.co.nz",
+    "nbr.co.nz",
+    "interest.co.nz",
     "rte.ie",
     "irishtimes.com",
     "euronews.com",
@@ -141,6 +153,12 @@
     "thedailymash.co.uk",
     "newsthump.com",
     "thehardtimes.net",
+    // New Zealand satire and parody publications.
+    "thecivilian.co.nz",
+    "whakatakitimes.nz",
+    "dailyyarn.co.nz",
+    "dunedinherald.com",
+    "pnherald.co.nz",
   ];
 
   const PLATFORM = [

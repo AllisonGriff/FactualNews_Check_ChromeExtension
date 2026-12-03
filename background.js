@@ -9,7 +9,7 @@ importScripts("analyzer.js");
 
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const CACHE_LIMIT = 80;
-const SCORE_CACHE_VERSION = 4;
+const SCORE_CACHE_VERSION = 6;
 const AUTHOR_REGISTRY_URL =
   "https://raw.githubusercontent.com/AllisonGriff/FactualNews_Check_ChromeExtension/master/author-registry.json";
 const AUTHOR_REGISTRY_TTL_MS = 6 * 60 * 60 * 1000;
