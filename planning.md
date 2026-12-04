@@ -15,6 +15,17 @@
 - [x] Add a clearer explanation for why a score was assigned
 - [ ] Separate article-level risk signals from domain-level trust signals more explicitly
 
+### Possible AI-generated content detection
+- [ ] Compare available text detectors using independent evidence for accuracy, false positives, false negatives, language support, and performance on edited or AI-assisted writing. Choose a detector and document its input requirements, cost, and limitations.
+- [ ] Decide whether detection runs locally or uses an external service. If it uses a service, explain what text is sent, the provider and its retention policy, and request the reader's consent before sending it. Add only the permissions needed for the chosen approach.
+- [ ] Extract the article body from supported pages, excluding navigation, advertising, and unrelated content where practical. Handle inaccessible, short, missing, unsupported-language, and unusually formatted articles as inconclusive.
+- [ ] Add an optional **Check for possible AI use** control in the popup, with loading, error, retry, and inconclusive states. Keep keyboard and screen-reader access clear.
+- [ ] Present detector findings as a tentative indication of possible AI use, identify the detector, and explain its limits. Do not assert that an author used AI or that a story is false. Keep this finding separate from the existing credibility score.
+- [ ] Find explicit publisher disclosures and show the relevant passage and its location separately from the detector result. Say when no disclosure was found without treating that as evidence of human authorship.
+- [ ] Offer an editable claim search using the existing fact-check links so readers can investigate independently. Explain that search results may address a different claim or context.
+- [ ] Consider a later image check for validated Content Credentials, with clear states for missing, invalid, and verified credentials. Do not treat credentials as proof that an image's claims are true.
+- [ ] Evaluate the feature on a labeled set of human-written, AI-generated, AI-assisted, edited, multilingual, short, factual, false, and satire examples. Measure false positives and false negatives, and check privacy, performance, and behavior on real Chrome pages before release.
+
 ## 3. UX and interface improvements
 - [ ] Refine the popup layout so it is clearer and more readable on smaller screens
 - [x] Improve the inline credibility badge design for visibility without being intrusive
