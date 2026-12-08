@@ -32,7 +32,9 @@ const disclosureResultNode = document.querySelector("#disclosure-result");
 const aiWritingNode = document.querySelector("#check-ai-writing");
 const aiWritingResultNode = document.querySelector("#ai-writing-result");
 const claimInput = document.querySelector("#claim-input");
-const claimLinks = document.querySelector("#claim-links");
+const claimSite = document.querySelector("#claim-site");
+const searchClaimNode = document.querySelector("#search-claim");
+const claimSearchStatusNode = document.querySelector("#claim-search-status");
 
 let currentDomain = "";
 let checking = false;
@@ -145,28 +147,33 @@ function resetAICheck() {
   aiWorker = null;
 }
 
-claimInput.addEventListener("input", renderClaimLinks);
+claimInput.addEventListener("input", () => {
+  searchClaimNode.disabled = !claimInput.value.trim();
+  claimSearchStatusNode.textContent = "";
+});
 
-function renderClaimLinks() {
-  claimLinks.replaceChildren();
+searchClaimNode.addEventListener("click", async () => {
   const claim = claimInput.value.trim();
   if (!claim) return;
-
   const query = encodeURIComponent(claim);
-  const destinations = [
-    ["Search FactCheck.org", `https://www.factcheck.org/?s=${query}`],
-    ["Search PolitiFact", `https://www.politifact.com/search/?q=${query}`],
-    ["Search Snopes", `https://www.snopes.com/search/?q=${query}`],
-  ];
-  destinations.forEach(([label, url]) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = label;
-    claimLinks.appendChild(link);
-  });
-}
+  const destinations = {
+    factcheck: `https://www.factcheck.org/?s=${query}`,
+    politifact: `https://www.politifact.com/search/?q=${query}`,
+    snopes: `https://www.snopes.com/search/?q=${query}`,
+  };
+  const url = destinations[claimSite.value];
+  if (!url) return;
+  searchClaimNode.disabled = true;
+  claimSearchStatusNode.textContent = "Opening search…";
+  try {
+    await chrome.tabs.create({ url });
+    claimSearchStatusNode.textContent = "Search opened in a new tab.";
+  } catch (_error) {
+    claimSearchStatusNode.textContent = "Could not open the search. Try again.";
+  } finally {
+    searchClaimNode.disabled = !claimInput.value.trim();
+  }
+});
 
 disclosureNode.addEventListener("click", async () => {
   if (!currentTabId || !currentPageUrl) return;
@@ -374,7 +381,8 @@ async function load(bypassCache) {
     currentDomain = analysis.result.domain || access.domain;
     if (previousPageUrl !== page.url) {
       claimInput.value = "";
-      renderClaimLinks();
+      searchClaimNode.disabled = true;
+      claimSearchStatusNode.textContent = "";
     }
     currentPageUrl = page.url;
     currentTabId = tab.id;

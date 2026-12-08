@@ -323,14 +323,26 @@ button:disabled {
   resize: vertical;
 }
 
-.claim-links {
-  margin-top: 10px;
+#claim-site {
+  width: 100%;
+  margin: 6px 0 10px;
+  padding: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: #fffcf7;
+  color: var(--ink);
+  font: inherit;
+}
+
+#search-claim {
+  width: 100%;
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }

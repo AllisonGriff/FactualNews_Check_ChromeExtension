@@ -64,7 +64,14 @@
         <label for="claim-input" class="claim-label">Claim to search</label>
         <textarea id="claim-input" rows="3" maxlength="300" placeholder="Enter or paste a claim"></textarea>
         <p class="note">Opening a search shares this text with the selected fact-checking site.</p>
-        <div id="claim-links" class="links claim-links"></div>
+        <label for="claim-site" class="claim-label">Fact-checking site</label>
+        <select id="claim-site">
+          <option value="factcheck">FactCheck.org</option>
+          <option value="politifact">PolitiFact</option>
+          <option value="snopes">Snopes</option>
+        </select>
+        <button id="search-claim" class="listen-button" type="button" disabled>Search claim</button>
+        <div id="claim-search-status" class="verification-result" role="status" aria-live="polite"></div>
       </div>
 
       <label class="switch">

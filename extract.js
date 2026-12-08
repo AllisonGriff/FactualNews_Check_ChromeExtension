@@ -128,13 +128,10 @@
   }
 
   function fndCheckDisclosure() {
-    const article = document.querySelector('article, [itemprop="articleBody"]');
-    if (!article) return { url: location.href, status: "unavailable" };
-
     const statements = [];
     const pattern = /\b(?:this (?:article|story|report|piece)|this (?:content|text)|we)\b[^.!?]{0,160}\b(?:ai|artificial intelligence|chatgpt|generative ai)\b|\b(?:ai|artificial intelligence|chatgpt|generative ai)\b[^.!?]{0,160}\b(?:was used|was utilized|assisted|generated|written|created|produced)\b[^.!?]{0,100}\b(?:this (?:article|story|report|piece|content|text))\b/i;
-    for (const node of article.querySelectorAll("p, aside")) {
-      if (node.closest('nav, footer, [hidden], [aria-hidden="true"], [role="navigation"]')) continue;
+    for (const node of getArticleTextRoots()) {
+      if (node.closest('nav, footer, aside, [hidden], [aria-hidden="true"], [role="navigation"]')) continue;
       const style = getComputedStyle(node);
       if (style.display === "none" || style.visibility === "hidden" || !node.getClientRects().length) continue;
       const text = clean(node.innerText, 600);
@@ -143,26 +140,74 @@
         if (statements.length === 3) break;
       }
     }
+    if (!getArticleTextRoots().length) return { url: location.href, status: "unavailable" };
     return { url: location.href, status: statements.length ? "found" : "not-found", statements };
   }
 
+  function getArticleTextRoots() {
+    const selectors = [
+      '[itemprop="articleBody"]',
+      '[data-testid="article-body"]',
+      'article',
+      'main',
+      '[role="main"]',
+    ];
+    for (const selector of selectors) {
+      const root = document.querySelector(selector);
+      if (root && root.querySelectorAll("p").length) return [...root.querySelectorAll("p")];
+    }
+    return [];
+  }
+
+  function structuredArticleText() {
+    const blocks = document.querySelectorAll('script[type="application/ld+json"]');
+    const read = (value) => {
+      if (Array.isArray(value)) return value.map(read).filter(Boolean).join("\n\n");
+      if (!value || typeof value !== "object") return "";
+      const type = Array.isArray(value["@type"]) ? value["@type"].join(" ") : String(value["@type"] || "");
+      if (/Article|NewsArticle|ReportageNewsArticle/i.test(type)) {
+        const body = typeof value.articleBody === "string" ? value.articleBody : "";
+        const description = typeof value.description === "string" ? value.description : "";
+        return body || description;
+      }
+      for (const child of Object.values(value)) {
+        const found = read(child);
+        if (found) return found;
+      }
+      return "";
+    };
+    for (const block of blocks) {
+      try {
+        const text = read(JSON.parse(block.textContent || "null"));
+        if (text) return text;
+      } catch (_error) {
+        // Ignore invalid metadata and continue with visible page text.
+      }
+    }
+    return "";
+  }
+
   function fndExtractArticleForAI() {
-    const article = document.querySelector('[itemprop="articleBody"], [data-testid="article-body"], article');
-    if (!article) return { url: location.href, status: "unavailable" };
-    const language = (article.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "").trim().toLowerCase();
+    const roots = getArticleTextRoots();
+    const articleRoot = document.querySelector('[itemprop="articleBody"], [data-testid="article-body"], article, main, [role="main"]');
+    const language = (articleRoot?.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "").trim().toLowerCase();
     if (language && !/^en(?:-|$)/.test(language)) {
       return { url: location.href, status: "unsupported-language" };
     }
 
     const paragraphs = [];
-    for (const node of article.querySelectorAll("p")) {
+    for (const node of roots) {
       if (node.closest('nav, footer, aside, [hidden], [aria-hidden="true"], [role="navigation"]')) continue;
       const style = getComputedStyle(node);
       if (style.display === "none" || style.visibility === "hidden" || !node.getClientRects().length) continue;
       const text = String(node.innerText || "").replace(/\s+/g, " ").trim();
       if (text) paragraphs.push(text);
     }
-    const text = paragraphs.join("\n\n").slice(0, 20000).trim();
+    const visibleText = paragraphs.join("\n\n");
+    const metadataText = structuredArticleText();
+    // Prefer visible article paragraphs; use structured article text if the site renders
+    // its summary without paragraph elements (as some story aggregators do).
+    const text = (visibleText || metadataText).slice(0, 20000).trim();
     if (!text) return { url: location.href, status: "unavailable" };
     const words = text.split(/\s+/).length;
     if (words < 100) return { url: location.href, status: "too-short" };
