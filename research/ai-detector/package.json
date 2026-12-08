@@ -1,0 +1,11 @@
+{
+  "name": "newsfacts-detector-evaluation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone research prototype; not part of the Chrome extension.",
+  "scripts": {
+    "evaluate": "node evaluate.mjs",
+    "test": "node --test"
+  }
+}
