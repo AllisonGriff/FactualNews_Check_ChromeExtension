@@ -146,6 +146,30 @@
     return { url: location.href, status: statements.length ? "found" : "not-found", statements };
   }
 
+  function fndExtractArticleForAI() {
+    const article = document.querySelector('[itemprop="articleBody"], [data-testid="article-body"], article');
+    if (!article) return { url: location.href, status: "unavailable" };
+    const language = (article.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang || "").trim().toLowerCase();
+    if (language && !/^en(?:-|$)/.test(language)) {
+      return { url: location.href, status: "unsupported-language" };
+    }
+
+    const paragraphs = [];
+    for (const node of article.querySelectorAll("p")) {
+      if (node.closest('nav, footer, aside, [hidden], [aria-hidden="true"], [role="navigation"]')) continue;
+      const style = getComputedStyle(node);
+      if (style.display === "none" || style.visibility === "hidden" || !node.getClientRects().length) continue;
+      const text = String(node.innerText || "").replace(/\s+/g, " ").trim();
+      if (text) paragraphs.push(text);
+    }
+    const text = paragraphs.join("\n\n").slice(0, 20000).trim();
+    if (!text) return { url: location.href, status: "unavailable" };
+    const words = text.split(/\s+/).length;
+    if (words < 100) return { url: location.href, status: "too-short" };
+    return { url: location.href, status: "ok", text, languageKnown: Boolean(language) };
+  }
+
   root.fndExtractPage = fndExtractPage;
   root.fndCheckDisclosure = fndCheckDisclosure;
+  root.fndExtractArticleForAI = fndExtractArticleForAI;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -29,6 +29,8 @@ const listenNode = document.querySelector("#listen");
 const listenStatusNode = document.querySelector("#listen-status");
 const disclosureNode = document.querySelector("#check-disclosure");
 const disclosureResultNode = document.querySelector("#disclosure-result");
+const aiWritingNode = document.querySelector("#check-ai-writing");
+const aiWritingResultNode = document.querySelector("#ai-writing-result");
 const claimInput = document.querySelector("#claim-input");
 const claimLinks = document.querySelector("#claim-links");
 
@@ -39,6 +41,109 @@ let currentSpeech = null;
 let currentPageUrl = "";
 let currentTabId = null;
 let disclosureRequest = 0;
+let aiRequest = 0;
+let aiWorker = null;
+let aiBusy = false;
+let cancelAIPending = null;
+
+aiWritingNode.addEventListener("click", async () => {
+  if (aiBusy || !currentTabId || !currentPageUrl) return;
+  const request = ++aiRequest;
+  const tabId = currentTabId;
+  const pageUrl = currentPageUrl;
+  aiBusy = true;
+  aiWritingNode.setAttribute("aria-disabled", "true");
+  aiWritingResultNode.textContent = "Reading the article and loading the local detector. This may take a while.";
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if (tab.url !== pageUrl) throw new Error("page-changed");
+    await chrome.scripting.executeScript({ target: { tabId }, files: ["extract.js"] });
+    const [injected] = await chrome.scripting.executeScript({
+      target: { tabId },
+      func: () => globalThis.fndExtractArticleForAI(),
+    });
+    const article = injected?.result;
+    const currentTab = await chrome.tabs.get(tabId);
+    if (request !== aiRequest) return;
+    if (!article || article.url !== pageUrl || currentTab.url !== pageUrl) throw new Error("page-changed");
+    if (article.status === "unavailable") {
+      aiWritingResultNode.textContent = "Inconclusive: readable article text could not be found.";
+      return;
+    }
+    if (article.status === "too-short") {
+      aiWritingResultNode.textContent = "Inconclusive: fewer than 100 readable words were found.";
+      return;
+    }
+    if (article.status === "unsupported-language") {
+      aiWritingResultNode.textContent = "Inconclusive: this experimental detector only supports English.";
+      return;
+    }
+    if (article.status !== "ok" || typeof article.text !== "string") throw new Error("invalid-article");
+    aiWritingResultNode.textContent = "Checking the article locally. Keep the popup open until the result appears.";
+    const score = await runLocalAIDetector(article.text, request);
+    const checkedTab = await chrome.tabs.get(tabId);
+    if (request !== aiRequest) return;
+    if (checkedTab.url !== pageUrl) throw new Error("page-changed");
+    const result = score >= 0.5 ? "Possible AI writing detected." : "No strong AI writing indicators detected.";
+    aiWritingResultNode.textContent = `${result} This is an experimental estimate based on the beginning of the article.${article.languageKnown ? "" : " The page did not specify its language."}`;
+  } catch (error) {
+    if (request !== aiRequest) return;
+    aiWritingResultNode.textContent = error.message === "page-changed"
+      ? "The page changed. Select Check again before checking for AI writing."
+      : "The local detector could not run. Check that its files are installed, then try again.";
+  } finally {
+    if (request === aiRequest) {
+      aiBusy = false;
+      aiWritingNode.removeAttribute("aria-disabled");
+    }
+  }
+});
+
+function runLocalAIDetector(text, id) {
+  return new Promise((resolve, reject) => {
+    if (!aiWorker) aiWorker = new Worker(chrome.runtime.getURL("detector/worker.js"), { type: "module" });
+    const worker = aiWorker;
+    const finish = () => {
+      clearTimeout(timer);
+      cancelAIPending = null;
+      worker.onmessage = null;
+      worker.onerror = null;
+    };
+    const timer = setTimeout(() => {
+      finish();
+      worker.terminate();
+      if (aiWorker === worker) aiWorker = null;
+      reject(new Error("detector-timeout"));
+    }, 120000);
+    cancelAIPending = () => {
+      finish();
+      reject(new Error("detector-cancelled"));
+    };
+    worker.onmessage = ({ data }) => {
+      if (data?.id !== id) return;
+      finish();
+      if (data.ok && Number.isFinite(data.score)) resolve(data.score);
+      else reject(new Error("detector-error"));
+    };
+    worker.onerror = () => {
+      finish();
+      worker.terminate();
+      if (aiWorker === worker) aiWorker = null;
+      reject(new Error("detector-error"));
+    };
+    worker.postMessage({ type: "detect", id, text });
+  });
+}
+
+function resetAICheck() {
+  aiRequest++;
+  if (cancelAIPending) cancelAIPending();
+  aiBusy = false;
+  aiWritingNode.removeAttribute("aria-disabled");
+  aiWritingResultNode.textContent = "";
+  if (aiWorker) aiWorker.terminate();
+  aiWorker = null;
+}
 
 claimInput.addEventListener("input", renderClaimLinks);
 
@@ -187,6 +292,7 @@ function analysisNarration(result) {
 }
 
 window.addEventListener("pagehide", stopListening);
+window.addEventListener("pagehide", resetAICheck);
 
 enabledNode.addEventListener("change", async () => {
   if (!currentDomain) return;
@@ -235,6 +341,7 @@ load(false);
 async function load(bypassCache) {
   const previousPageUrl = currentPageUrl;
   checking = true;
+  resetAICheck();
   disclosureRequest++;
   disclosureNode.disabled = false;
   disclosureResultNode.textContent = "";

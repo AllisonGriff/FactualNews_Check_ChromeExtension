@@ -54,7 +54,10 @@
 
       <div class="verification">
         <h2>AI and verification</h2>
-        <p class="note">Look for a publisher's AI disclosure and search for fact-checks about a claim.</p>
+        <p class="note">Check the beginning of the article for possible AI writing. The text stays on your device.</p>
+        <button id="check-ai-writing" class="listen-button" type="button">Check for possible AI writing</button>
+        <div id="ai-writing-result" class="verification-result" role="status" aria-live="polite"></div>
+        <p class="note">This experimental check can be wrong. It cannot prove who wrote the article, whether AI use was disclosed, or whether claims are true.</p>
         <button id="check-disclosure" class="listen-button" type="button">Check for AI disclosures</button>
         <div id="disclosure-result" class="verification-result" role="status" aria-live="polite"></div>
         <p class="note">This check cannot determine whether undisclosed AI was used.</p>

@@ -6,6 +6,13 @@
   "description": "Standalone research prototype; not part of the Chrome extension.",
   "scripts": {
     "evaluate": "node evaluate.mjs",
+    "prepare-extension": "node prepare-extension.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1"
+  },
+  "devDependencies": {
+    "playwright": "1.55.0"
   }
 }

@@ -1,0 +1,930 @@
+{
+  "createdAt": "2026-12-08T19:30:46.471Z",
+  "model": "hbhanushali/fakespot-ai-detector-onnx",
+  "modelRevision": "e2fddfefe101446f4626061424e156c9058092e0",
+  "modelVariant": "q8",
+  "dataset": "brianjabarian/DetectionAI",
+  "datasetRevision": "5610637e3df52e107e642ed151e7f842b15f79d2",
+  "selection": "first matching news pairs, dataset-labeled human and GPT-4.1",
+  "threshold": 0.5,
+  "truncation": "First 512 tokens only",
+  "limitations": [
+    "Exploratory non-random sample",
+    "Dataset labels and dates not independently verified",
+    "Potential training overlap not assessed",
+    "No AI-assisted or human-edited AI examples",
+    "Not representative of current news or AI systems",
+    "Threshold is not calibrated"
+  ],
+  "summary": {
+    "human": 50,
+    "ai": 50,
+    "falsePositive": 1,
+    "falseNegative": 0,
+    "accuracy": 0.99,
+    "falsePositiveRate": 0.02,
+    "falseNegativeRate": 0
+  },
+  "results": [
+    {
+      "id": "news-1-human",
+      "sourceId": "news-1",
+      "label": "human",
+      "generator": "human",
+      "words": 247,
+      "textSha256": "726ade852c1857ea6bdd607a85ab01ea9a696c94afa91650029180f82de4fe6b",
+      "aiScore": 0.003178936894983053
+    },
+    {
+      "id": "news-1-ai",
+      "sourceId": "news-1",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 235,
+      "textSha256": "3213a90fed3a3bce0e235c9ce324b2993ab61147b2135c1b61490aa9e97fba58",
+      "aiScore": 0.999925971031189
+    },
+    {
+      "id": "news-2-human",
+      "sourceId": "news-2",
+      "label": "human",
+      "generator": "human",
+      "words": 296,
+      "textSha256": "5831b2c30a998b8bab4d265b6dca67e07c4761cef37f224bf24d645a38d7e2b2",
+      "aiScore": 0.0008189199725165963
+    },
+    {
+      "id": "news-2-ai",
+      "sourceId": "news-2",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 290,
+      "textSha256": "8502176282f8f6300d0ce727da821cc51858ade197825a98e8e5f39ec7a60f81",
+      "aiScore": 0.9999121427536011
+    },
+    {
+      "id": "news-3-human",
+      "sourceId": "news-3",
+      "label": "human",
+      "generator": "human",
+      "words": 283,
+      "textSha256": "6bd8e12d2353f02b362ef1549474e30fc082cac14d8fbf695184436193b55c9c",
+      "aiScore": 0.08799852430820465
+    },
+    {
+      "id": "news-3-ai",
+      "sourceId": "news-3",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 262,
+      "textSha256": "d542bcb30e36488ebaa1fe0d05be9fba5b36796fb636d3e836f7718a54b3defa",
+      "aiScore": 0.9999299049377441
+    },
+    {
+      "id": "news-4-human",
+      "sourceId": "news-4",
+      "label": "human",
+      "generator": "human",
+      "words": 299,
+      "textSha256": "a3ad9504b9de9b989e4dacc38cad80fa2acf9d6108a399eee18cccb0f5e46b5d",
+      "aiScore": 0.002531455596908927
+    },
+    {
+      "id": "news-4-ai",
+      "sourceId": "news-4",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 284,
+      "textSha256": "9ce8645f3665d401ba9ef3a716cc233b6386e0b3071cc28a6c9e7ca2fd079cda",
+      "aiScore": 0.9998629093170166
+    },
+    {
+      "id": "news-5-human",
+      "sourceId": "news-5",
+      "label": "human",
+      "generator": "human",
+      "words": 303,
+      "textSha256": "e06dbdf1e610a2d40ad0a51adee64ec37160a94f5c09a9270c8c4bef25939804",
+      "aiScore": 0.1985039860010147
+    },
+    {
+      "id": "news-5-ai",
+      "sourceId": "news-5",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 307,
+      "textSha256": "c470bb83fdf7ce03803ee32fe515ba9b8d95f8a57a66f0252fb1e7917c73ae66",
+      "aiScore": 0.9999139308929443
+    },
+    {
+      "id": "news-6-human",
+      "sourceId": "news-6",
+      "label": "human",
+      "generator": "human",
+      "words": 294,
+      "textSha256": "f60eacba1acbb8812176247aa9fb520e9a5f750c92e74dbb486d663c9ec96622",
+      "aiScore": 0.0007927714032121003
+    },
+    {
+      "id": "news-6-ai",
+      "sourceId": "news-6",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 290,
+      "textSha256": "8d82c834984a63bc8ca395d1c76463d0ddaa2b93a00154af2453df6f068c7a0e",
+      "aiScore": 0.9999062418937683
+    },
+    {
+      "id": "news-7-human",
+      "sourceId": "news-7",
+      "label": "human",
+      "generator": "human",
+      "words": 207,
+      "textSha256": "06e84c0a095472a486ced90461931b2e6f654ad02ef9b3e7d1264a1d20df580e",
+      "aiScore": 0.046820539981126785
+    },
+    {
+      "id": "news-7-ai",
+      "sourceId": "news-7",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 204,
+      "textSha256": "d1f4490fc2873740dffcb5586c4b5e80394dea81dd177d4ebb490306db75cd7c",
+      "aiScore": 0.9999062418937683
+    },
+    {
+      "id": "news-8-human",
+      "sourceId": "news-8",
+      "label": "human",
+      "generator": "human",
+      "words": 274,
+      "textSha256": "0035a7eed1e4e64c02b02867730a1f4ef0f6bee3d0fd44a7956a66edf3ac0bab",
+      "aiScore": 0.005188995506614447
+    },
+    {
+      "id": "news-8-ai",
+      "sourceId": "news-8",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 266,
+      "textSha256": "c5d940f530c8a36df6faf706d510d8b58da183b94110ec0aafb82834a23d65e7",
+      "aiScore": 0.9999346733093262
+    },
+    {
+      "id": "news-9-human",
+      "sourceId": "news-9",
+      "label": "human",
+      "generator": "human",
+      "words": 202,
+      "textSha256": "520799d7ee4e0cca70b83a2e80b8feae4d471caa3831e70d5b0d872cc08f46ce",
+      "aiScore": 0.4552554786205292
+    },
+    {
+      "id": "news-9-ai",
+      "sourceId": "news-9",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 201,
+      "textSha256": "a7f4b70a8fc1b264bf515222631641a99fd2d9beff98cd8057e0db195aedda68",
+      "aiScore": 0.9999104738235474
+    },
+    {
+      "id": "news-10-human",
+      "sourceId": "news-10",
+      "label": "human",
+      "generator": "human",
+      "words": 306,
+      "textSha256": "b2a6bc5d5c5535ccba4a8b8f2f06b89b6c63af50c541cf361f20a33fc200c5aa",
+      "aiScore": 0.0015254511963576078
+    },
+    {
+      "id": "news-10-ai",
+      "sourceId": "news-10",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 279,
+      "textSha256": "85d7bd2af8e21a76c6613f02a02d87ea1a2d233fdf88920a8f33b19f2af94299",
+      "aiScore": 0.9999300241470337
+    },
+    {
+      "id": "news-11-human",
+      "sourceId": "news-11",
+      "label": "human",
+      "generator": "human",
+      "words": 336,
+      "textSha256": "86a710d1e1be9da6a3791212b62f161ce6b1d685f7deeff0c9381a122e9bfdc2",
+      "aiScore": 0.023287393152713776
+    },
+    {
+      "id": "news-11-ai",
+      "sourceId": "news-11",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 310,
+      "textSha256": "824fb56894dd43a0fd1d451395e632d4e27c95e1f0241487196e0fc992d716b5",
+      "aiScore": 0.9729322195053101
+    },
+    {
+      "id": "news-12-human",
+      "sourceId": "news-12",
+      "label": "human",
+      "generator": "human",
+      "words": 334,
+      "textSha256": "0ba6173cd85db10584d99726890b3160217b49123207d2bc046bcd314f40ceca",
+      "aiScore": 0.00870117824524641
+    },
+    {
+      "id": "news-12-ai",
+      "sourceId": "news-12",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 311,
+      "textSha256": "5e59f9e8c87b023b89ae1d247109bd6cad675938f9915feba1cffa8cf76b71fa",
+      "aiScore": 0.9999239444732666
+    },
+    {
+      "id": "news-13-human",
+      "sourceId": "news-13",
+      "label": "human",
+      "generator": "human",
+      "words": 331,
+      "textSha256": "6f3ab31fcb11ce6d2277f5691c2552a448c6cb1fe3a957edcfaccbf794411c11",
+      "aiScore": 0.02132852002978325
+    },
+    {
+      "id": "news-13-ai",
+      "sourceId": "news-13",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 315,
+      "textSha256": "931a3209d4179f26776ca4632afb661cba1d7ba427be9ff3226a8f84f8640fe0",
+      "aiScore": 0.9999306201934814
+    },
+    {
+      "id": "news-14-human",
+      "sourceId": "news-14",
+      "label": "human",
+      "generator": "human",
+      "words": 335,
+      "textSha256": "257271f78b4afd8f801331d2953ed67ca3bbe0720d37ce2bc7eec3a7f529bc5f",
+      "aiScore": 0.009641025215387344
+    },
+    {
+      "id": "news-14-ai",
+      "sourceId": "news-14",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 304,
+      "textSha256": "b49d8d661cbdfe0770dfe4618e222372d2cf8fa120147c41d772499fe8943706",
+      "aiScore": 0.9999315738677979
+    },
+    {
+      "id": "news-15-human",
+      "sourceId": "news-15",
+      "label": "human",
+      "generator": "human",
+      "words": 299,
+      "textSha256": "8dafaff2290a4fd88042221cebee873dcc72068612bb0997d1f6790137fda843",
+      "aiScore": 0.002584286266937852
+    },
+    {
+      "id": "news-15-ai",
+      "sourceId": "news-15",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 297,
+      "textSha256": "285635ff2418594aed2cdd3e851743bb0ca9b7c5fe30af2a62855e1af7385d76",
+      "aiScore": 0.9999365210533142
+    },
+    {
+      "id": "news-16-human",
+      "sourceId": "news-16",
+      "label": "human",
+      "generator": "human",
+      "words": 260,
+      "textSha256": "ee8afbc0edf825c8058ec153e076c273696e470d8dcb44fd807c69d4530b0a29",
+      "aiScore": 0.00578997703269124
+    },
+    {
+      "id": "news-16-ai",
+      "sourceId": "news-16",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 253,
+      "textSha256": "f8ecee975a7b1a31363e789cc7a43ca1aedf9b28b68d8df00cca0c2282ef0d23",
+      "aiScore": 0.999925434589386
+    },
+    {
+      "id": "news-17-human",
+      "sourceId": "news-17",
+      "label": "human",
+      "generator": "human",
+      "words": 328,
+      "textSha256": "b4e6ac69a1f78675cdaf84b6ebdd8416ec6f1a4c7442c325f713eac751c78345",
+      "aiScore": 0.005457930266857147
+    },
+    {
+      "id": "news-17-ai",
+      "sourceId": "news-17",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 331,
+      "textSha256": "2ff6a8b7ff226bf521730bbcaa6dc2862658a187cbd4e82dae13e2fbb29a6567",
+      "aiScore": 0.9999222755432129
+    },
+    {
+      "id": "news-18-human",
+      "sourceId": "news-18",
+      "label": "human",
+      "generator": "human",
+      "words": 300,
+      "textSha256": "2db9ba8965875ff40c66bbcc909700e7a48dddb4927546c850f100f627390684",
+      "aiScore": 0.0022209398448467255
+    },
+    {
+      "id": "news-18-ai",
+      "sourceId": "news-18",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 299,
+      "textSha256": "16af15d7a9437d4a4ea03303dca4ac82df822196509002919c3d88fa8d6e5889",
+      "aiScore": 0.9998416900634766
+    },
+    {
+      "id": "news-19-human",
+      "sourceId": "news-19",
+      "label": "human",
+      "generator": "human",
+      "words": 247,
+      "textSha256": "addcd98132e97af18675055ce068201a66c0c5db315e6c6596e6f5d38ddfe55f",
+      "aiScore": 0.004426059778779745
+    },
+    {
+      "id": "news-19-ai",
+      "sourceId": "news-19",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 235,
+      "textSha256": "bd26bbfdfa90c4696f9d0bf739ea5253fe1bf8eb5770be6b47731453efbeb1be",
+      "aiScore": 0.9999223947525024
+    },
+    {
+      "id": "news-20-human",
+      "sourceId": "news-20",
+      "label": "human",
+      "generator": "human",
+      "words": 296,
+      "textSha256": "ea2d3d4fbebe770d28b82dee2043797e7301c6d6da7c77c60bdaa6adf8e15191",
+      "aiScore": 0.00653237896040082
+    },
+    {
+      "id": "news-20-ai",
+      "sourceId": "news-20",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 289,
+      "textSha256": "2ae30e55e42688b0b9075370ab4dcfa6ae6574b5c959118ea974993a82858750",
+      "aiScore": 0.9999375939369202
+    },
+    {
+      "id": "news-21-human",
+      "sourceId": "news-21",
+      "label": "human",
+      "generator": "human",
+      "words": 143,
+      "textSha256": "e1ae7635833f8d339e930ce5ec7854f536ecbfaff7167f0edb4a281211011d1b",
+      "aiScore": 0.005521354731172323
+    },
+    {
+      "id": "news-21-ai",
+      "sourceId": "news-21",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 140,
+      "textSha256": "b7a8c07385ab049e8d33e385ce6f639e8c02f956c8da51dba5a427825c9b20cb",
+      "aiScore": 0.999916136264801
+    },
+    {
+      "id": "news-22-human",
+      "sourceId": "news-22",
+      "label": "human",
+      "generator": "human",
+      "words": 191,
+      "textSha256": "9cf5ad9fd3799c1472b986e132775ed60d200a5e237aca5c56e82ca6ca03d9f3",
+      "aiScore": 0.6895455718040466
+    },
+    {
+      "id": "news-22-ai",
+      "sourceId": "news-22",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 184,
+      "textSha256": "66d86a425709922a34d2e6d3aea5128f4c29678868da7d2f93b4d7052dbf141e",
+      "aiScore": 0.9999376535415649
+    },
+    {
+      "id": "news-23-human",
+      "sourceId": "news-23",
+      "label": "human",
+      "generator": "human",
+      "words": 146,
+      "textSha256": "beb38195522de3c24a87d5e17b3d2d5024b7b906e3fce6fb88606505974e87f8",
+      "aiScore": 0.007222771178930998
+    },
+    {
+      "id": "news-23-ai",
+      "sourceId": "news-23",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 140,
+      "textSha256": "e17a0960a91c34f1e45e91ca9d80337e689c54970610860173e8eb6596b19079",
+      "aiScore": 0.9999322891235352
+    },
+    {
+      "id": "news-24-human",
+      "sourceId": "news-24",
+      "label": "human",
+      "generator": "human",
+      "words": 74,
+      "textSha256": "d2186c68ecbe7ee114afac269be6bdd243d5c6072f62e9bc6d35fe6e4e11cc27",
+      "aiScore": 0.005983464419841766
+    },
+    {
+      "id": "news-24-ai",
+      "sourceId": "news-24",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 69,
+      "textSha256": "536839d9684b0eed1cae890bced6a7ed1957929748a6d740d698aa7e13936adc",
+      "aiScore": 0.9998549222946167
+    },
+    {
+      "id": "news-25-human",
+      "sourceId": "news-25",
+      "label": "human",
+      "generator": "human",
+      "words": 854,
+      "textSha256": "4687fdda08e0799054eaff66a5e7a577c9025a4a75ed251601fef99d57f97fb5",
+      "aiScore": 0.0004449216357897967
+    },
+    {
+      "id": "news-25-ai",
+      "sourceId": "news-25",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 881,
+      "textSha256": "68ae036390354aacd4ee0a08888b77df0436119c487c70b94b4968e8786f5b2e",
+      "aiScore": 0.9998968243598938
+    },
+    {
+      "id": "news-26-human",
+      "sourceId": "news-26",
+      "label": "human",
+      "generator": "human",
+      "words": 193,
+      "textSha256": "be1aaa0662f33d5667437b243b1afd928c19d3314f404a296ac25d901d9aac93",
+      "aiScore": 0.0031081032939255238
+    },
+    {
+      "id": "news-26-ai",
+      "sourceId": "news-26",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 191,
+      "textSha256": "e97f11d10d95f7681eda4f231b691586b1f483d3e6413f6472d614aeb2aed0c5",
+      "aiScore": 0.9999294877052307
+    },
+    {
+      "id": "news-27-human",
+      "sourceId": "news-27",
+      "label": "human",
+      "generator": "human",
+      "words": 170,
+      "textSha256": "3417d70a876c16224b65464706a8a121483879d0028437cdd66e412053d45117",
+      "aiScore": 0.013325787149369717
+    },
+    {
+      "id": "news-27-ai",
+      "sourceId": "news-27",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 156,
+      "textSha256": "4d10ecc082a6fb98bcbba7fe4bfee8d46285e1537c7ed32737c2f21c34a5d7f5",
+      "aiScore": 0.999915361404419
+    },
+    {
+      "id": "news-28-human",
+      "sourceId": "news-28",
+      "label": "human",
+      "generator": "human",
+      "words": 967,
+      "textSha256": "32550327e44fb17c4ca5bf53a36362343ed135d0675a5448829916564f4ea9b9",
+      "aiScore": 0.0039171273820102215
+    },
+    {
+      "id": "news-28-ai",
+      "sourceId": "news-28",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 975,
+      "textSha256": "ca17fb80444fea4bb53845eea016f3f50b1ae189ae18b9b400fe721f327d1386",
+      "aiScore": 0.999477744102478
+    },
+    {
+      "id": "news-29-human",
+      "sourceId": "news-29",
+      "label": "human",
+      "generator": "human",
+      "words": 1179,
+      "textSha256": "a998db77c4b4b71e2133fc5007337c9abeb3cc2c9a92d40669c0e1615ec59a5b",
+      "aiScore": 0.024508053436875343
+    },
+    {
+      "id": "news-29-ai",
+      "sourceId": "news-29",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 1186,
+      "textSha256": "54f4d90deb67c9f09bd0bfba0c370920598a04f9a2122a9420b0af7b285b36fb",
+      "aiScore": 0.9999098181724548
+    },
+    {
+      "id": "news-30-human",
+      "sourceId": "news-30",
+      "label": "human",
+      "generator": "human",
+      "words": 189,
+      "textSha256": "48bfc170989585e2a3588f282c59b5639882bd2b4fc4ecd2e353b1e7c13a5e42",
+      "aiScore": 0.0023518407251685858
+    },
+    {
+      "id": "news-30-ai",
+      "sourceId": "news-30",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 184,
+      "textSha256": "7d6705a0eaa24d6d5215c39f77ba33758b601d2079341d7d21f684f103d3a667",
+      "aiScore": 0.999933660030365
+    },
+    {
+      "id": "news-31-human",
+      "sourceId": "news-31",
+      "label": "human",
+      "generator": "human",
+      "words": 386,
+      "textSha256": "b9c231d3f68517a890757dd3cc633299a59546fcdc6af42acaea65ac79db4822",
+      "aiScore": 0.0007564887055195868
+    },
+    {
+      "id": "news-31-ai",
+      "sourceId": "news-31",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 363,
+      "textSha256": "f84ba1728b9ec0dcf6641f353270387651a5991cb06c86eddd1c38be1b591b28",
+      "aiScore": 0.9999262094497681
+    },
+    {
+      "id": "news-32-human",
+      "sourceId": "news-32",
+      "label": "human",
+      "generator": "human",
+      "words": 748,
+      "textSha256": "c5a04af9a7b77c87c0ccaca0fe8729f1800fc2fe643a368ae652a3575ac3091c",
+      "aiScore": 0.002354648429900408
+    },
+    {
+      "id": "news-32-ai",
+      "sourceId": "news-32",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 785,
+      "textSha256": "cef640631ce128c0a109ac73ee9683d6b7b3474e4a5ba1eee92e0cad8e773af6",
+      "aiScore": 0.9999204277992249
+    },
+    {
+      "id": "news-33-human",
+      "sourceId": "news-33",
+      "label": "human",
+      "generator": "human",
+      "words": 273,
+      "textSha256": "edfe7ec772830f599aced7760f14fab0d4d83da262c792a4bb692d3d33c76223",
+      "aiScore": 0.21391887962818146
+    },
+    {
+      "id": "news-33-ai",
+      "sourceId": "news-33",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 259,
+      "textSha256": "ea94b37153ab1863eea4b56e73e84a93b162a12768af956cff397daad554fc63",
+      "aiScore": 0.999940812587738
+    },
+    {
+      "id": "news-34-human",
+      "sourceId": "news-34",
+      "label": "human",
+      "generator": "human",
+      "words": 774,
+      "textSha256": "7da6f74031350abcf049e4252c5d69bcb8636b40905a8b7d86809651534e54e9",
+      "aiScore": 0.0021290103904902935
+    },
+    {
+      "id": "news-34-ai",
+      "sourceId": "news-34",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 824,
+      "textSha256": "9839d62c7d1574cca3f4cd49cd33e6dea071e67881f119d24cac9177c3975d44",
+      "aiScore": 0.9999079704284668
+    },
+    {
+      "id": "news-35-human",
+      "sourceId": "news-35",
+      "label": "human",
+      "generator": "human",
+      "words": 90,
+      "textSha256": "01557076c55a7a322418f5b117bb181b040379906b97b0c8057e757ab2426d3a",
+      "aiScore": 0.000933005940169096
+    },
+    {
+      "id": "news-35-ai",
+      "sourceId": "news-35",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 85,
+      "textSha256": "960b629b560984c98876238efa2ab5e7d73ad71c9ba2e6eaa4c3de4d7ac19996",
+      "aiScore": 0.9999142289161682
+    },
+    {
+      "id": "news-36-human",
+      "sourceId": "news-36",
+      "label": "human",
+      "generator": "human",
+      "words": 728,
+      "textSha256": "2e1100df3994a4b959339ef180aa76d487f75c73e9ff26875905bf2bf3f44abb",
+      "aiScore": 0.008257950656116009
+    },
+    {
+      "id": "news-36-ai",
+      "sourceId": "news-36",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 740,
+      "textSha256": "1d31239c152a5256e173e2ca9021614551e82ee7e078ca87f05c3fe1189f2d94",
+      "aiScore": 0.9652965068817139
+    },
+    {
+      "id": "news-37-human",
+      "sourceId": "news-37",
+      "label": "human",
+      "generator": "human",
+      "words": 356,
+      "textSha256": "492b0ae79760c5c294289c6635ea795799b29743340f760512f82e00041ccf27",
+      "aiScore": 0.0016590394079685211
+    },
+    {
+      "id": "news-37-ai",
+      "sourceId": "news-37",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 354,
+      "textSha256": "d67f9e962fb3b27d390cb5d02b9023ae0cb690bc4331a0a38ba488fdb7477dc6",
+      "aiScore": 0.9998523592948914
+    },
+    {
+      "id": "news-38-human",
+      "sourceId": "news-38",
+      "label": "human",
+      "generator": "human",
+      "words": 971,
+      "textSha256": "24d13ea0955fd2850f98358a06cac933f31a75c3f9479a06aa6b94c61c24603b",
+      "aiScore": 0.0022924134973436594
+    },
+    {
+      "id": "news-38-ai",
+      "sourceId": "news-38",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 1032,
+      "textSha256": "fd31b16ef5382eb205e9674deba403eaaedf41299ac43d3c002909fdf915e2eb",
+      "aiScore": 0.999826967716217
+    },
+    {
+      "id": "news-39-human",
+      "sourceId": "news-39",
+      "label": "human",
+      "generator": "human",
+      "words": 501,
+      "textSha256": "9a2969d0ac531d2701da8131dec6b7e9115d160106847309bbe8d3b91df33f87",
+      "aiScore": 0.0037340656854212284
+    },
+    {
+      "id": "news-39-ai",
+      "sourceId": "news-39",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 504,
+      "textSha256": "b803f8dfa3695fcac7b27f6263c7de5bc29bd41be8cf7d76ef287245a3842beb",
+      "aiScore": 0.9999209642410278
+    },
+    {
+      "id": "news-40-human",
+      "sourceId": "news-40",
+      "label": "human",
+      "generator": "human",
+      "words": 496,
+      "textSha256": "90dd7fb7b9a5eaa713e00a605c3ed530c10a4c0abee0b1e5ec83da0be7b23b40",
+      "aiScore": 0.006024302914738655
+    },
+    {
+      "id": "news-40-ai",
+      "sourceId": "news-40",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 490,
+      "textSha256": "ca6b5db0a5e1bcc490208f19c7eaebb4410ca423510416fa341a279bf2a903a9",
+      "aiScore": 0.9402033090591431
+    },
+    {
+      "id": "news-41-human",
+      "sourceId": "news-41",
+      "label": "human",
+      "generator": "human",
+      "words": 678,
+      "textSha256": "ee21783995cb9b8ef274db5be43bb37028cc7b2efe5b93fc45ed5d552131c58e",
+      "aiScore": 0.0019436905859038234
+    },
+    {
+      "id": "news-41-ai",
+      "sourceId": "news-41",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 718,
+      "textSha256": "7628f86405dbc50bd1619f695ff265ac4a48e333cb5ab2ad2f64114ed64ffbe5",
+      "aiScore": 0.9999274611473083
+    },
+    {
+      "id": "news-42-human",
+      "sourceId": "news-42",
+      "label": "human",
+      "generator": "human",
+      "words": 643,
+      "textSha256": "1570852373507e1c15c0657090d7ab2b91421f41165abe0b03e5295d627788c7",
+      "aiScore": 0.0004856036975979805
+    },
+    {
+      "id": "news-42-ai",
+      "sourceId": "news-42",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 643,
+      "textSha256": "bff80d6dd3a755a57a12153f308bfe1df8060a6ec3365510152dfe6261f2c945",
+      "aiScore": 0.9998598098754883
+    },
+    {
+      "id": "news-43-human",
+      "sourceId": "news-43",
+      "label": "human",
+      "generator": "human",
+      "words": 741,
+      "textSha256": "8abcda12109ef7e9b5ca2a61191b2a135d0e18309106e578066827ca24d77704",
+      "aiScore": 0.17285893857479095
+    },
+    {
+      "id": "news-43-ai",
+      "sourceId": "news-43",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 772,
+      "textSha256": "1d7fd00af51a344599adb322f0d789dd5895112789593224a8bce91b81cdeaa5",
+      "aiScore": 0.9999262690544128
+    },
+    {
+      "id": "news-44-human",
+      "sourceId": "news-44",
+      "label": "human",
+      "generator": "human",
+      "words": 793,
+      "textSha256": "467f856e0584923dc97efbe316736fab712f13c009d07aab2481b2d44fb2f439",
+      "aiScore": 0.0071307518519461155
+    },
+    {
+      "id": "news-44-ai",
+      "sourceId": "news-44",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 803,
+      "textSha256": "55e0e7654989cc85135efeeaecb1739f212e7268b2c06b7fb1837129c4cd95f9",
+      "aiScore": 0.9998828172683716
+    },
+    {
+      "id": "news-45-human",
+      "sourceId": "news-45",
+      "label": "human",
+      "generator": "human",
+      "words": 429,
+      "textSha256": "bdc27479c90e2307cf2b663009becd3b98428f60fce117124791e68518f69ad3",
+      "aiScore": 0.00807900633662939
+    },
+    {
+      "id": "news-45-ai",
+      "sourceId": "news-45",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 410,
+      "textSha256": "030add291ccd89d2b735fcbba211b415c87ffd0d240258266189c5dd4c4c4abb",
+      "aiScore": 0.9999146461486816
+    },
+    {
+      "id": "news-46-human",
+      "sourceId": "news-46",
+      "label": "human",
+      "generator": "human",
+      "words": 865,
+      "textSha256": "14646004926bbcd178327f6df83c9438caa37e763a5f6e1da37c65ac4b80e424",
+      "aiScore": 0.0008010702440515161
+    },
+    {
+      "id": "news-46-ai",
+      "sourceId": "news-46",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 927,
+      "textSha256": "f1ee5619d83657e4137fd129da6926c7c9697a3a22e1c2b93da82622c1daad0d",
+      "aiScore": 0.9999086260795593
+    },
+    {
+      "id": "news-47-human",
+      "sourceId": "news-47",
+      "label": "human",
+      "generator": "human",
+      "words": 361,
+      "textSha256": "98990b0d6a5571e3db3ac671f3851e0a821f2eb8de7a20a956c789f6eb67ef4c",
+      "aiScore": 0.011222871951758862
+    },
+    {
+      "id": "news-47-ai",
+      "sourceId": "news-47",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 352,
+      "textSha256": "5a965fedf4e34c556e868cf0e7be4348c242a1b7228bfb6efebf0b08def75087",
+      "aiScore": 0.9999358057975769
+    },
+    {
+      "id": "news-48-human",
+      "sourceId": "news-48",
+      "label": "human",
+      "generator": "human",
+      "words": 1155,
+      "textSha256": "ed2e7f855ba17c47d20dd3a7592d42fdfe3148cc50979e4542efb15c95aa2dad",
+      "aiScore": 0.00351520674303174
+    },
+    {
+      "id": "news-48-ai",
+      "sourceId": "news-48",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 1169,
+      "textSha256": "2a650bce5345aa0c6473e86ec1b72a1786983a29ab796b84e6b3e8ed242da6ae",
+      "aiScore": 0.9999141693115234
+    },
+    {
+      "id": "news-49-human",
+      "sourceId": "news-49",
+      "label": "human",
+      "generator": "human",
+      "words": 539,
+      "textSha256": "653ef2af67c0d4a5a6dc8231a5cab644f169fe37794fe800f26d6cb70f171150",
+      "aiScore": 0.006131465081125498
+    },
+    {
+      "id": "news-49-ai",
+      "sourceId": "news-49",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 550,
+      "textSha256": "533a40322d9f392befa199a90ac966011144b3fd4982ad1aea34a974a88d4f83",
+      "aiScore": 0.941522479057312
+    },
+    {
+      "id": "news-50-human",
+      "sourceId": "news-50",
+      "label": "human",
+      "generator": "human",
+      "words": 2353,
+      "textSha256": "10e370e1ce0d8caf53df95291f9485772166848921d9af9542abbafd3fc8276f",
+      "aiScore": 0.0017577948747202754
+    },
+    {
+      "id": "news-50-ai",
+      "sourceId": "news-50",
+      "label": "ai",
+      "generator": "gpt-4.1-2025-04-14",
+      "words": 2546,
+      "textSha256": "2d3e74470fc2c0931204b2d49227a3e4e24c4dd15f1d9011d49d8431af2ee4f3",
+      "aiScore": 0.9999238848686218
+    }
+  ]
+}

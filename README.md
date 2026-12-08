@@ -34,7 +34,18 @@ To add an author locally, edit `author-registry.json` and reload the unpacked ex
 
 The popup shows the score, category, and factors that changed the score. It can also link to searches on FactCheck.org, PolitiFact, and Snopes for the headline. Those links help you look for related fact-checks; NewsFacts does not retrieve their results or confirm that a match exists. For important claims, read the full article, check its evidence and original sources, and compare coverage from independent outlets.
 
-In the popup's **AI and verification** section, **Check for AI disclosures** searches readable article text locally for possible AI-related statements. Review each excerpt in context. This is a limited text search, and it cannot determine whether undisclosed AI was used. The claim box lets you enter or paste a claim and open a search on a selected fact-checking site. Clicking a search link sends the entered claim to that site; NewsFacts does not retrieve or judge the results.
+In the popup's **AI and verification** section, **Check for possible AI writing** runs an experimental detector locally on the beginning of a readable English article. It does not send article text to a detection service or change the credibility score. The detector can misclassify both human and AI writing; its output is not proof of authorship, disclosure, or truth. It may be inconclusive for short, inaccessible, or non-English pages. Keep the popup open while it runs. **Check for AI disclosures** separately searches readable article text locally for possible AI-related statements. Review each excerpt in context. This is a limited text search, and it cannot determine whether undisclosed AI was used. The claim box lets you enter or paste a claim and open a search on a selected fact-checking site. Clicking a search link sends the entered claim to that site; NewsFacts does not retrieve or judge the results.
+
+### Preparing the local detector
+
+The detector uses a quantized, third-party export of the Apache 2.0-licensed [Fakespot RoBERTa model](https://huggingface.co/fakespot-ai/roberta-base-ai-text-detection-v1), run with Transformers.js and ONNX Runtime. Its approximately 125 MB model and runtime files are generated locally and are not checked into Git. On a new checkout, install Node.js, open PowerShell in `research/ai-detector`, and run:
+
+```powershell
+npm.cmd ci
+npm.cmd run prepare-extension
+```
+
+The setup downloads the pinned model when it is not already cached and verifies its checksum. Reload the unpacked extension in `chrome://extensions` after preparation. Include `detector/assets/` when packaging the extension; a checkout without these generated assets will show an error if the detector is used. The [research guide](research/ai-detector/README.md) describes the limited baseline and how to reproduce it. Browser and Node.js scores can differ, including near the experimental threshold.
 
 ### Limitations
 
