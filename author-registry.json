@@ -19,6 +19,160 @@
   },
   "authors": [
     {
+      "name": "Indira Stewart",
+      "aliases": [],
+      "profileUrls": ["https://www.1news.co.nz/reporter/indira-stewart/"],
+      "publisherDomains": ["1news.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "1News reporter; publication history alone does not establish credibility.",
+      "evidence": "1News identifies Stewart as a reporter and lists multiple stories.",
+      "evidenceUrls": ["https://www.1news.co.nz/reporter/indira-stewart/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Corazon Miller",
+      "aliases": [],
+      "profileUrls": ["https://www.1news.co.nz/reporter/corazon-miller/"],
+      "publisherDomains": ["1news.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "1News reporter; publication history alone does not establish credibility.",
+      "evidence": "1News identifies Miller as a reporter and lists multiple stories.",
+      "evidenceUrls": ["https://www.1news.co.nz/reporter/corazon-miller/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Katie Stevenson",
+      "aliases": [],
+      "profileUrls": ["https://www.1news.co.nz/reporter/katie-stevenson/"],
+      "publisherDomains": ["1news.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "1News reporter; publication history alone does not establish credibility.",
+      "evidence": "1News identifies Stevenson as a reporter and lists multiple stories.",
+      "evidenceUrls": ["https://www.1news.co.nz/reporter/katie-stevenson/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Thomas Mead",
+      "aliases": [],
+      "profileUrls": ["https://www.1news.co.nz/reporter/thomas-mead/"],
+      "publisherDomains": ["1news.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "1News reporter; publication history alone does not establish credibility.",
+      "evidence": "1News identifies Mead as a reporter and lists multiple stories.",
+      "evidenceUrls": ["https://www.1news.co.nz/reporter/thomas-mead/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Jacob Johnson",
+      "aliases": [],
+      "profileUrls": ["https://www.1news.co.nz/reporter/jacob-johnson/"],
+      "publisherDomains": ["1news.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "1News correspondent; publication history alone does not establish credibility.",
+      "evidence": "1News identifies Johnson as a correspondent and lists multiple stories.",
+      "evidenceUrls": ["https://www.1news.co.nz/reporter/jacob-johnson/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Emma Gleason",
+      "aliases": [],
+      "profileUrls": ["https://thespinoff.co.nz/authors/emma-gleason"],
+      "publisherDomains": ["thespinoff.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "The Spinoff writer; publication history alone does not establish credibility.",
+      "evidence": "The Spinoff identifies Gleason as a staff writer and lists multiple articles.",
+      "evidenceUrls": ["https://thespinoff.co.nz/authors/emma-gleason"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Alex Casey",
+      "aliases": [],
+      "profileUrls": ["https://thespinoff.co.nz/authors/alex-casey"],
+      "publisherDomains": ["thespinoff.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "The Spinoff writer; publication history alone does not establish credibility.",
+      "evidence": "The Spinoff identifies Casey as a senior writer and lists multiple articles.",
+      "evidenceUrls": ["https://thespinoff.co.nz/authors/alex-casey"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Veronica Schmidt",
+      "aliases": [],
+      "profileUrls": ["https://thespinoff.co.nz/authors/veronica-schmidt"],
+      "publisherDomains": ["thespinoff.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "The Spinoff editor and writer; publication history alone does not establish credibility.",
+      "evidence": "The Spinoff identifies Schmidt as its editor and lists multiple articles.",
+      "evidenceUrls": ["https://thespinoff.co.nz/authors/veronica-schmidt"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Chris Schulz",
+      "aliases": [],
+      "profileUrls": ["https://thespinoff.co.nz/authors/chris-schulz"],
+      "publisherDomains": ["thespinoff.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "The Spinoff contributor; publication history alone does not establish credibility.",
+      "evidence": "The Spinoff identifies Schulz as a contributing writer and lists multiple articles.",
+      "evidenceUrls": ["https://thespinoff.co.nz/authors/chris-schulz"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Gareth Vaughan",
+      "aliases": [],
+      "profileUrls": ["https://www.interest.co.nz/users/gareth-vaughan"],
+      "publisherDomains": ["interest.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "interest.co.nz editor; publication history alone does not establish credibility.",
+      "evidence": "His interest.co.nz profile identifies his editorial role and lists multiple articles.",
+      "evidenceUrls": ["https://www.interest.co.nz/users/gareth-vaughan?page=1"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Greg Ninness",
+      "aliases": [],
+      "profileUrls": ["https://www.interest.co.nz/users/greg-ninness"],
+      "publisherDomains": ["interest.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "interest.co.nz property editor; publication history alone does not establish credibility.",
+      "evidence": "His interest.co.nz profile identifies his editorial role and lists multiple articles.",
+      "evidenceUrls": ["https://www.interest.co.nz/users/greg-ninness?page=2"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "David Hargreaves",
+      "aliases": [],
+      "profileUrls": ["https://www.interest.co.nz/users/david-hargreaves"],
+      "publisherDomains": ["interest.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "Former interest.co.nz journalist and editor; publication history alone does not establish credibility.",
+      "evidence": "His interest.co.nz profile documents his former role and lists multiple articles.",
+      "evidenceUrls": ["https://www.interest.co.nz/users/david-hargreaves"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Kelvin McDonald",
+      "aliases": [],
+      "profileUrls": ["https://www.teaonews.co.nz/author/kelvin-mcdonald/"],
+      "publisherDomains": ["teaonews.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "Te Ao Māori News digital producer; publication history alone does not establish credibility.",
+      "evidence": "Te Ao Māori News identifies McDonald as a digital producer and lists multiple stories.",
+      "evidenceUrls": ["https://www.teaonews.co.nz/author/kelvin-mcdonald/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "name": "Mārena Mane",
+      "aliases": ["Marena Mane"],
+      "profileUrls": ["https://www.teaonews.co.nz/author/marena-mane/"],
+      "publisherDomains": ["teaonews.co.nz"],
+      "scoreAdjustment": 0,
+      "summary": "Te Ao Māori News reporter; publication history alone does not establish credibility.",
+      "evidence": "Te Ao Māori News identifies Mane as a reporter and lists multiple stories.",
+      "evidenceUrls": ["https://www.teaonews.co.nz/author/marena-mane/"],
+      "reviewedAt": "2026-12-08"
+    },
+    {
       "name": "Timothy Gardner",
       "aliases": [
         "By Timothy Gardner"
