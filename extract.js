@@ -127,5 +127,25 @@
     }
   }
 
+  function fndCheckDisclosure() {
+    const article = document.querySelector('article, [itemprop="articleBody"]');
+    if (!article) return { url: location.href, status: "unavailable" };
+
+    const statements = [];
+    const pattern = /\b(?:this (?:article|story|report|piece)|this (?:content|text)|we)\b[^.!?]{0,160}\b(?:ai|artificial intelligence|chatgpt|generative ai)\b|\b(?:ai|artificial intelligence|chatgpt|generative ai)\b[^.!?]{0,160}\b(?:was used|was utilized|assisted|generated|written|created|produced)\b[^.!?]{0,100}\b(?:this (?:article|story|report|piece|content|text))\b/i;
+    for (const node of article.querySelectorAll("p, aside")) {
+      if (node.closest('nav, footer, [hidden], [aria-hidden="true"], [role="navigation"]')) continue;
+      const style = getComputedStyle(node);
+      if (style.display === "none" || style.visibility === "hidden" || !node.getClientRects().length) continue;
+      const text = clean(node.innerText, 600);
+      if (pattern.test(text)) {
+        statements.push(text);
+        if (statements.length === 3) break;
+      }
+    }
+    return { url: location.href, status: statements.length ? "found" : "not-found", statements };
+  }
+
   root.fndExtractPage = fndExtractPage;
+  root.fndCheckDisclosure = fndCheckDisclosure;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -52,6 +52,18 @@
         <ul id="sources" class="links"></ul>
       </div>
 
+      <div class="verification">
+        <h2>AI and verification</h2>
+        <p class="note">Look for a publisher's AI disclosure and search for fact-checks about a claim.</p>
+        <button id="check-disclosure" class="listen-button" type="button">Check for AI disclosures</button>
+        <div id="disclosure-result" class="verification-result" role="status" aria-live="polite"></div>
+        <p class="note">This check cannot determine whether undisclosed AI was used.</p>
+        <label for="claim-input" class="claim-label">Claim to search</label>
+        <textarea id="claim-input" rows="3" maxlength="300" placeholder="Enter or paste a claim"></textarea>
+        <p class="note">Opening a search shares this text with the selected fact-checking site.</p>
+        <div id="claim-links" class="links claim-links"></div>
+      </div>
+
       <label class="switch">
         <input id="enabled" type="checkbox" />
         <span>Show the badge on this site</span>

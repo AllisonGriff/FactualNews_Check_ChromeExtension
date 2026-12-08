@@ -34,6 +34,8 @@ To add an author locally, edit `author-registry.json` and reload the unpacked ex
 
 The popup shows the score, category, and factors that changed the score. It can also link to searches on FactCheck.org, PolitiFact, and Snopes for the headline. Those links help you look for related fact-checks; NewsFacts does not retrieve their results or confirm that a match exists. For important claims, read the full article, check its evidence and original sources, and compare coverage from independent outlets.
 
+In the popup's **AI and verification** section, **Check for AI disclosures** searches readable article text locally for possible AI-related statements. Review each excerpt in context. This is a limited text search, and it cannot determine whether undisclosed AI was used. The claim box lets you enter or paste a claim and open a search on a selected fact-checking site. Clicking a search link sends the entered claim to that site; NewsFacts does not retrieve or judge the results.
+
 ### Limitations
 
 This is a lightweight heuristic: a set of transparent rules rather than a full fact-checking system. A familiar publisher can publish an error, and an unfamiliar domain is not automatically unreliable. Domain categories can be incomplete or outdated, page metadata can be missing or incorrect, and headline patterns can misread context. Treat the score as a prompt to investigate, not as a final judgment.

@@ -27,11 +27,85 @@ const overlayEnabledNode = document.querySelector("#overlay-enabled");
 const refreshNode = document.querySelector("#refresh");
 const listenNode = document.querySelector("#listen");
 const listenStatusNode = document.querySelector("#listen-status");
+const disclosureNode = document.querySelector("#check-disclosure");
+const disclosureResultNode = document.querySelector("#disclosure-result");
+const claimInput = document.querySelector("#claim-input");
+const claimLinks = document.querySelector("#claim-links");
 
 let currentDomain = "";
 let checking = false;
 let currentResult = null;
 let currentSpeech = null;
+let currentPageUrl = "";
+let currentTabId = null;
+let disclosureRequest = 0;
+
+claimInput.addEventListener("input", renderClaimLinks);
+
+function renderClaimLinks() {
+  claimLinks.replaceChildren();
+  const claim = claimInput.value.trim();
+  if (!claim) return;
+
+  const query = encodeURIComponent(claim);
+  const destinations = [
+    ["Search FactCheck.org", `https://www.factcheck.org/?s=${query}`],
+    ["Search PolitiFact", `https://www.politifact.com/search/?q=${query}`],
+    ["Search Snopes", `https://www.snopes.com/search/?q=${query}`],
+  ];
+  destinations.forEach(([label, url]) => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    claimLinks.appendChild(link);
+  });
+}
+
+disclosureNode.addEventListener("click", async () => {
+  if (!currentTabId || !currentPageUrl) return;
+  const request = ++disclosureRequest;
+  const tabId = currentTabId;
+  const pageUrl = currentPageUrl;
+  disclosureNode.disabled = true;
+  disclosureResultNode.textContent = "Checking this article…";
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if (tab.url !== pageUrl) throw new Error("page-changed");
+    await chrome.scripting.executeScript({ target: { tabId }, files: ["extract.js"] });
+    const [injected] = await chrome.scripting.executeScript({
+      target: { tabId },
+      func: () => globalThis.fndCheckDisclosure(),
+    });
+    const result = injected?.result;
+    const currentTab = await chrome.tabs.get(tabId);
+    if (request !== disclosureRequest) return;
+    if (!result || result.url !== pageUrl || currentTab.url !== pageUrl) throw new Error("page-changed");
+    disclosureResultNode.replaceChildren();
+    if (result.status === "unavailable") {
+      disclosureResultNode.textContent = "The article text could not be found. The disclosure check is inconclusive.";
+    } else if (result.status === "not-found") {
+      disclosureResultNode.textContent = "No possible AI disclosure was found in the article text that could be read.";
+    } else {
+      const intro = document.createElement("p");
+      intro.textContent = "Possible AI-related statement in the article. Read it in context to determine what it means:";
+      disclosureResultNode.appendChild(intro);
+      result.statements.forEach((statement) => {
+        const quote = document.createElement("blockquote");
+        quote.textContent = statement;
+        disclosureResultNode.appendChild(quote);
+      });
+    }
+  } catch (error) {
+    if (request !== disclosureRequest) return;
+    disclosureResultNode.textContent = error.message === "page-changed"
+      ? "The page changed. Select Check again before checking disclosures."
+      : "Could not check the article. Try again.";
+  } finally {
+    if (request === disclosureRequest) disclosureNode.disabled = false;
+  }
+});
 
 const speechAvailable = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 if (!speechAvailable) {
@@ -159,7 +233,13 @@ chrome.storage.local.get({ overlayEnabled: true }).then(({ overlayEnabled }) => 
 load(false);
 
 async function load(bypassCache) {
+  const previousPageUrl = currentPageUrl;
   checking = true;
+  disclosureRequest++;
+  disclosureNode.disabled = false;
+  disclosureResultNode.textContent = "";
+  currentPageUrl = "";
+  currentTabId = null;
   stopListening();
   if (bypassCache) {
     refreshNode.setAttribute("aria-disabled", "true");
@@ -185,6 +265,12 @@ async function load(bypassCache) {
     if (!analysis?.ok || !access?.ok) throw new Error(analysis?.error || "Analysis failed");
 
     currentDomain = analysis.result.domain || access.domain;
+    if (previousPageUrl !== page.url) {
+      claimInput.value = "";
+      renderClaimLinks();
+    }
+    currentPageUrl = page.url;
+    currentTabId = tab.id;
     render(analysis.result, access.enabled);
     show("result");
 
