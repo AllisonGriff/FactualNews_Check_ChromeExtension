@@ -393,10 +393,29 @@
     const flags = [];
     let score = 50;
 
+    function factorExplanation(label) {
+      const explanations = {
+        "Sensational headline wording": "Strong wording can be a reason to check the article more closely; headline style alone does not show whether its claims are true.",
+        "No headline found": "A missing headline makes it harder to identify what the page reports; it does not show that the reporting is inaccurate.",
+        "Publication date found": "A date helps readers judge whether the information is current; a date alone does not establish accuracy.",
+        "Reviewed author track record": "This reflects reviewed information about the author's past work; it cannot guarantee the accuracy of this article.",
+        "Page is not encrypted": "An unencrypted connection can expose data exchanged with the site; it does not indicate whether the article's claims are true.",
+        "Secure connection (https)": "HTTPS protects the connection to the site; it does not verify the publisher or the article's claims.",
+      };
+      if (label === "Wire service, public broadcaster, or fact-checker") return "This source category reflects the site's general reporting record; it cannot guarantee this article is accurate.";
+      if (label === "Well-known news organization") return "This source category reflects the publisher's general reputation; it cannot guarantee this article is accurate.";
+      if (label === "Publisher known for sensational headlines") return "This category is a reason to read carefully; a publisher label does not determine whether this article is true.";
+      if (label === "Reference encyclopedia") return "This identifies a reference source rather than a news report; check its citations and primary sources.";
+      if (label === "Satire or humor site") return "This identifies a source associated with satire; satire should not be read as straight reporting.";
+      if (label === "Domain linked to misleading stories") return "This reflects a domain-level signal; it does not verify or disprove the specific article's claims.";
+      if (label === "Official government domain" || label === "School or university domain") return "This identifies the type of site, not whether its specific information or claims are correct.";
+      return explanations[label] || "This is one limited signal in a rule-based estimate; it does not verify the article's claims.";
+    }
+
     function add(label, impact) {
       if (!impact) return;
       score += impact;
-      factors.push({ label, impact });
+      factors.push({ label, impact, explanation: factorExplanation(label) });
     }
 
     const domainImpact = DOMAIN_IMPACT[kind];

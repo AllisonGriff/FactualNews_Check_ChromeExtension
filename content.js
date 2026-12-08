@@ -354,6 +354,12 @@ function factorBlock(factors) {
     impact.className = factor.impact > 0 ? "fnd-up" : "fnd-down";
     impact.textContent = formatImpact(factor.impact);
     row.append(impact, document.createTextNode(` ${factor.label}`));
+    if (factor.explanation) {
+      const explanation = document.createElement("span");
+      explanation.className = "fnd-factor-explanation";
+      explanation.textContent = factor.explanation;
+      row.appendChild(explanation);
+    }
     list.appendChild(row);
   });
   block.appendChild(list);

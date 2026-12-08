@@ -93,7 +93,7 @@ function analysisNarration(result) {
     parts.push("Why this score: Starts at 50.");
     result.factors.forEach((factor) => {
       const direction = factor.impact > 0 ? "plus" : "minus";
-      parts.push(`${direction} ${Math.abs(factor.impact)} points: ${factor.label}.`);
+      parts.push(`${direction} ${Math.abs(factor.impact)} points: ${factor.label}. ${factor.explanation || "This is one limited signal and does not verify the article's claims."}`);
     });
   }
   if (result.flags?.length) {
@@ -251,7 +251,10 @@ function render(result, enabled) {
       const impact = document.createElement("span");
       impact.className = factor.impact > 0 ? "up" : "down";
       impact.textContent = factor.impact > 0 ? `+${factor.impact}` : String(factor.impact);
-      row.append(impact, document.createTextNode(` ${factor.label}`));
+      const detail = document.createElement("p");
+      detail.className = "factor-explanation";
+      detail.textContent = factor.explanation || "This is one limited signal in a rule-based estimate; it does not verify the article's claims.";
+      row.append(impact, document.createTextNode(` ${factor.label}`), detail);
       factorsNode.appendChild(row);
     });
   }

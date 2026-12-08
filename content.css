@@ -261,6 +261,7 @@ h2 {
 
 .fnd-up { color: var(--fnd-high); font-weight: 700; }
 .fnd-down { color: var(--fnd-risk); font-weight: 700; }
+.fnd-factor-explanation { display: block; margin-top: 3px; color: var(--fnd-muted); font-size: 12px; line-height: 1.4; }
 
 a {
   color: var(--fnd-accent);
