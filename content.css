@@ -8,7 +8,7 @@
   --fnd-ink: #4a2e27;
   --fnd-muted: #735c50;
   --fnd-card: #fffcf7;
-  --fnd-surface: #fff8ed;
+  --fnd-surface: #fff9f0;
   --fnd-border: #e7d5c0;
   --fnd-accent: #71364c;
   --fnd-high: #315b73;
@@ -21,7 +21,7 @@
   --fnd-satire-bg: #eee7f2;
   --fnd-neutral: #62534d;
   --fnd-neutral-bg: #eee9e5;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--fnd-ink);
 }
 
@@ -38,23 +38,22 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-height: 44px;
-  max-width: min(220px, 100%);
-  padding: 6px 12px 6px 11px;
-  border-radius: 15px;
+  max-width: min(230px, 100%);
+  padding: 7px 13px 7px 12px;
+  border-radius: 12px;
   border: 1px solid var(--fnd-border);
   border-left: 3px solid var(--fnd-status);
-  background: linear-gradient(105deg, var(--fnd-status-bg), var(--fnd-card) 44%);
+  background: var(--fnd-card);
   color: var(--fnd-ink);
-  box-shadow: 0 5px 16px rgba(74, 46, 39, 0.18), 0 1px 3px rgba(74, 46, 39, 0.12);
+  box-shadow: 0 3px 12px rgba(74, 46, 39, 0.14), 0 1px 2px rgba(74, 46, 39, 0.08);
   text-align: left;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .fnd-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(74, 46, 39, 0.21), 0 2px 5px rgba(74, 46, 39, 0.13);
+  box-shadow: 0 5px 16px rgba(74, 46, 39, 0.18), 0 1px 3px rgba(74, 46, 39, 0.1);
 }
 
 .fnd-pill.fnd-high { --fnd-status: var(--fnd-high); --fnd-status-bg: var(--fnd-high-bg); }
@@ -64,9 +63,9 @@
 .fnd-pill.fnd-neutral { --fnd-status: var(--fnd-neutral); --fnd-status-bg: var(--fnd-neutral-bg); }
 
 .fnd-pill .fnd-dot {
-  width: 9px;
-  height: 9px;
-  box-shadow: 0 0 0 4px var(--fnd-status-bg);
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 3px var(--fnd-status-bg);
 }
 
 .fnd-pill-copy {
@@ -78,17 +77,17 @@
 
 .fnd-pill-kicker {
   color: var(--fnd-muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .fnd-pill-label {
   color: var(--fnd-ink);
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1.15;
 }
 
@@ -104,15 +103,15 @@
 
 .fnd-card {
   box-sizing: border-box;
-  width: min(340px, calc(100vw - 32px));
+  width: min(360px, calc(100vw - 32px));
   max-width: 100%;
-  max-height: min(70vh, 540px);
+  max-height: min(72vh, 560px);
   overflow: auto;
-  padding: 16px;
-  border-radius: 20px;
+  padding: 18px;
+  border-radius: 16px;
   border: 1px solid var(--fnd-border);
-  background: linear-gradient(180deg, var(--fnd-card), var(--fnd-surface));
-  box-shadow: 0 18px 42px rgba(74, 46, 39, 0.18);
+  background: var(--fnd-card);
+  box-shadow: 0 12px 32px rgba(74, 46, 39, 0.18), 0 2px 6px rgba(74, 46, 39, 0.08);
 }
 
 .fnd-header,
@@ -126,36 +125,39 @@
 .fnd-header {
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 8px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--fnd-border);
 }
 
 .fnd-title {
-  font-size: 16px;
+  color: var(--fnd-accent);
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .fnd-text-btn {
-  min-height: 36px;
-  padding: 7px 12px;
-  border-radius: 999px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 9px;
   border: 1px solid var(--fnd-border);
   background: var(--fnd-card);
   color: var(--fnd-ink);
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .fnd-score-row {
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 16px;
   flex-wrap: wrap;
   align-items: center;
 }
 
 .fnd-score,
 .fnd-neutral-label {
-  font-size: 42px;
+  font-size: 40px;
   line-height: 1;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -210,12 +212,18 @@
 }
 
 .fnd-domain {
-  display: block;
-  margin-top: 10px;
-  font-size: 12px;
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--fnd-border);
+  border-radius: 6px;
+  background: var(--fnd-surface);
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .fnd-summary,
@@ -225,37 +233,57 @@
   margin: 10px 0 0;
 }
 
+.fnd-summary {
+  margin-top: 13px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 .fnd-author-evaluation {
-  padding: 9px 11px;
-  border-left: 3px solid rgba(113, 54, 76, 0.38);
-  border-radius: 9px;
-  background: rgba(113, 54, 76, 0.06);
+  padding: 11px 12px;
+  border: 1px solid rgba(113, 54, 76, 0.16);
+  border-left: 3px solid var(--fnd-accent);
+  border-radius: 8px;
+  background: #faf3f2;
   font-size: 13px;
+  line-height: 1.5;
 }
 
 .fnd-headline {
   padding: 10px 12px;
-  border-left: 3px solid rgba(113, 54, 76, 0.42);
-  border-radius: 10px;
-  background: rgba(113, 54, 76, 0.05);
+  border-left: 2px solid var(--fnd-border);
+  border-radius: 0 7px 7px 0;
+  background: var(--fnd-surface);
   font-style: italic;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 h2 {
-  margin: 16px 0 8px;
-  font-size: 15px;
+  margin: 18px 0 8px;
+  color: var(--fnd-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .fnd-list,
 .fnd-links {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 17px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fnd-list li + li {
+  margin-top: 5px;
 }
 
 .fnd-links {
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
   list-style: disc;
 }
 
@@ -266,6 +294,8 @@ h2 {
 a {
   color: var(--fnd-accent);
   font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .fnd-hide {
@@ -273,7 +303,10 @@ a {
 }
 
 .fnd-note {
-  font-size: 14px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--fnd-border);
+  font-size: 11px;
   line-height: 1.45;
 }
 
@@ -290,10 +323,6 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .fnd-pill {
     transition: none;
-  }
-
-  .fnd-pill:hover {
-    transform: none;
   }
 }
 

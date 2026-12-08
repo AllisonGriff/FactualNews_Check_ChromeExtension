@@ -239,7 +239,7 @@ function buildPill(result, onToggle) {
   const copy = document.createElement("span");
   copy.className = "fnd-pill-copy";
   copy.append(
-    textSpan("fnd-pill-kicker", "News check"),
+    textSpan("fnd-pill-kicker", "NewsFacts"),
     textSpan("fnd-pill-label", pillLabel(result))
   );
   const chevron = document.createElement("span");
@@ -437,7 +437,7 @@ function textSpan(className, value) {
 function quoted(className, value) {
   const node = document.createElement("p");
   node.className = className;
-  node.textContent = `“${value}”`;
+  node.textContent = `${String.fromCharCode(0x201c)}${value}${String.fromCharCode(0x201d)}`;
   return node;
 }
 
